@@ -37,7 +37,7 @@ struct FavoritesScreen: View {
                 .padding()
             }
         }
-        .navigationTitle("Favorites ❤️")
+        .navigationTitle("Favorites")
         .task { await viewModel.fetchFavorites() }
         .refreshable {
             await viewModel.fetchFavorites()

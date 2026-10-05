@@ -29,7 +29,7 @@ struct RecentlyPlayedEpisodesScreen: View {
             }
             .padding()
         }
-        .navigationTitle("Recently Played 🎙")
+        .navigationTitle("Recently Played")
         .sheet(item: $detailsEpisode) { episode in
             EpisodeDetailsSheet(episode: episode) { resume(episode) }
                 .environment(player)

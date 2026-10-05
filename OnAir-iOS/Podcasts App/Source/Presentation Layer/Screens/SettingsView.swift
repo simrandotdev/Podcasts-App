@@ -125,7 +125,7 @@ struct SettingsView: View {
             #endif
         }
         .listStyle(.insetGrouped)
-        .navigationTitle("Settings ⚙️")
+        .navigationTitle("Settings")
         .task { viewModel.refreshCacheSize() }
         .confirmationDialog("Delete all downloaded episodes?", isPresented: $isConfirmingDeleteDownloads,
                             titleVisibility: .visible) {

@@ -62,7 +62,7 @@ struct DownloadsScreen: View {
             }
         }
         .listStyle(.insetGrouped)
-        .navigationTitle("Downloads 📥")
+        .navigationTitle("Downloads")
         // Loading the listening history identifies downloads saved before episode details were recorded.
         .task { await history.fetchHistory() }
         .toolbar {
