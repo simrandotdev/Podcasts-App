@@ -16,6 +16,7 @@ struct PodcastsApp: App {
         // AsyncImage loads through URLSession.shared; a larger cache keeps artwork from
         // re-downloading while scrolling (previously handled by SDWebImage).
         URLCache.shared = URLCache(memoryCapacity: 50 * 1024 * 1024, diskCapacity: 200 * 1024 * 1024)
+        OnAirAppearance.configureNavigationBars()
     }
 
     var body: some Scene {
@@ -25,7 +26,6 @@ struct PodcastsApp: App {
                 .environment(downloads)
                 .environment(newEpisodes)
                 .environment(onboarding)
-                .font(.system(.body, design: .rounded))
                 // iOS 18 doesn't reliably apply the asset catalog's accent color, so set the app's orange here.
                 .tint(Color.onAir)
                 .overlay {
@@ -39,7 +39,6 @@ struct PodcastsApp: App {
                     set: { isPresented in if !isPresented { onboarding.finish() } }
                 )) {
                     OnboardingView(onboarding: onboarding)
-                        .font(.system(.body, design: .rounded))
                 }
         }
         .onChange(of: scenePhase) { _, phase in

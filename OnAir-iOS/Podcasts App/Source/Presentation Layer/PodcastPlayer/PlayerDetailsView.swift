@@ -201,11 +201,11 @@ struct PlayerDetailsView: View {
 
     @ViewBuilder private var statusBadge: some View {
         if player.isBuffering {
-            OnAirBadge(text: "TUNING IN…", color: .gray)
+            OnAirBadge(text: "TUNING IN…", isLive: false)
         } else if player.isPlaying {
             OnAirBadge()
         } else {
-            OnAirBadge(text: "PAUSED", color: .gray)
+            OnAirBadge(text: "PAUSED", isLive: false)
         }
     }
 
@@ -453,32 +453,6 @@ struct MiniPlayerView: View {
     private var statusColor: Color {
         if player.isBuffering { return .secondary }
         return player.isPlaying ? Color.onAir : .secondary
-    }
-}
-
-/// Bouncing equalizer bars that sit still while paused.
-private struct LevelMeter: View {
-    let isActive: Bool
-    private let barCount = 4
-
-    var body: some View {
-        TimelineView(.periodic(from: .now, by: 0.15)) { context in
-            HStack(alignment: .bottom, spacing: 3) {
-                ForEach(0..<barCount, id: \.self) { bar in
-                    Capsule()
-                        .fill(Color.onAir)
-                        .frame(height: barHeight(bar, date: context.date))
-                }
-            }
-            .frame(maxHeight: .infinity, alignment: .bottom)
-            .animation(.easeInOut(duration: 0.15), value: context.date)
-        }
-    }
-
-    private func barHeight(_ bar: Int, date: Date) -> CGFloat {
-        guard isActive else { return 4 }
-        let t = date.timeIntervalSinceReferenceDate * Double(bar + 3)
-        return 6 + 26 * CGFloat(abs(sin(t)))
     }
 }
 

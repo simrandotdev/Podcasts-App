@@ -6,15 +6,15 @@ struct PodcastArtwork: View {
     var body: some View {
         AsyncImage(url: URL(string: urlString ?? "")) { phase in
             if let image = phase.image {
-                image.resizable().scaledToFit()
+                image.resizable().scaledToFill()
             } else {
                 ZStack {
-                    Color.secondary.opacity(0.12)
+                    Color.surfaceRaised
                     Image(systemName: "mic.fill")
                         .resizable()
                         .scaledToFit()
                         .padding(20)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.inkSecondary)
                 }
             }
         }

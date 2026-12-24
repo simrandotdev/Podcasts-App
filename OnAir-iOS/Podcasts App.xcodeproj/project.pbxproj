@@ -88,6 +88,16 @@
 		E93502A42487346A31A9ADC0 /* NewEpisodesViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6F35325332489A5DD1B1CA9 /* NewEpisodesViewModelTests.swift */; };
 		FA2E3D59B7B34D2A1A3D768F /* NewEpisodesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37127378E7F879B5C8DA3B7E /* NewEpisodesViewModel.swift */; };
 		FE25F939F581F26D58103CF8 /* SettingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35DB5568B7C7C48731A81101 /* SettingsViewModel.swift */; };
+		419D25CCF99E8424B5ADC1AE /* OnAirTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06397839041B526A1BBF4378 /* OnAirTheme.swift */; };
+		FF82252BCBFA1AD132DEBDA6 /* OnAirButtonStyles.swift in Sources */ = {isa = PBXBuildFile; fileRef = F90C135181CCF5E00190E1AF /* OnAirButtonStyles.swift */; };
+		43D77A064E549DCA05296BC2 /* StatusBadges.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14DE03A8C3A8580A4A3F252D /* StatusBadges.swift */; };
+		9D758593298CB73C8EC70684 /* Artwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8A1979C5C13B7BA5D8116F39 /* Artwork.swift */; };
+		E4FF71F789D05DE2430C3723 /* ArtworkTint.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E07AF4EA157DC3A4A96CC4B /* ArtworkTint.swift */; };
+		CE46AE797EECCB65021123D6 /* EpisodeRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 03C8C35C9F214B89A1EAF6AF /* EpisodeRow.swift */; };
+		F5B41058C11F4A779E0ED0D1 /* TunerDial.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5E7015455BE82314D5948F8 /* TunerDial.swift */; };
+		6C6D825C9091BF7714C6117F /* PillPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6A4BF8B90E65820408FF0DE /* PillPicker.swift */; };
+		D0F1E86C67BB6E30A3E73962 /* FloatingTabBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7A3DE200E7E82E820F2F825 /* FloatingTabBar.swift */; };
+		A6AC0D0791684F206F5841A6 /* DesignSystemGallery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A960F4A0221E6C0B5BFB3F1 /* DesignSystemGallery.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -184,6 +194,16 @@
 		F6F35325332489A5DD1B1CA9 /* NewEpisodesViewModelTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = NewEpisodesViewModelTests.swift; sourceTree = "<group>"; };
 		F859B12925275F5A0051B984 /* Podcasts Bin.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Podcasts Bin.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		FFA0C62BAB233CBC5F92D530 /* TestDoubles.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TestDoubles.swift; sourceTree = "<group>"; };
+		06397839041B526A1BBF4378 /* OnAirTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnAirTheme.swift; sourceTree = "<group>"; };
+		F90C135181CCF5E00190E1AF /* OnAirButtonStyles.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnAirButtonStyles.swift; sourceTree = "<group>"; };
+		14DE03A8C3A8580A4A3F252D /* StatusBadges.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBadges.swift; sourceTree = "<group>"; };
+		8A1979C5C13B7BA5D8116F39 /* Artwork.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Artwork.swift; sourceTree = "<group>"; };
+		4E07AF4EA157DC3A4A96CC4B /* ArtworkTint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtworkTint.swift; sourceTree = "<group>"; };
+		03C8C35C9F214B89A1EAF6AF /* EpisodeRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EpisodeRow.swift; sourceTree = "<group>"; };
+		F5E7015455BE82314D5948F8 /* TunerDial.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TunerDial.swift; sourceTree = "<group>"; };
+		F6A4BF8B90E65820408FF0DE /* PillPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PillPicker.swift; sourceTree = "<group>"; };
+		D7A3DE200E7E82E820F2F825 /* FloatingTabBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloatingTabBar.swift; sourceTree = "<group>"; };
+		7A960F4A0221E6C0B5BFB3F1 /* DesignSystemGallery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystemGallery.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -330,8 +350,26 @@
 			children = (
 				4916CDC2288CEEC600A55A48 /* Shared */,
 				493A41AB287408CC0030D12D /* Cells */,
+				E60B95A9CA936A4198008A43 /* DesignSystem */,
 			);
 			path = UI;
+			sourceTree = "<group>";
+		};
+		E60B95A9CA936A4198008A43 /* DesignSystem */ = {
+			isa = PBXGroup;
+			children = (
+				06397839041B526A1BBF4378 /* OnAirTheme.swift */,
+				F90C135181CCF5E00190E1AF /* OnAirButtonStyles.swift */,
+				14DE03A8C3A8580A4A3F252D /* StatusBadges.swift */,
+				8A1979C5C13B7BA5D8116F39 /* Artwork.swift */,
+				4E07AF4EA157DC3A4A96CC4B /* ArtworkTint.swift */,
+				03C8C35C9F214B89A1EAF6AF /* EpisodeRow.swift */,
+				F5E7015455BE82314D5948F8 /* TunerDial.swift */,
+				F6A4BF8B90E65820408FF0DE /* PillPicker.swift */,
+				D7A3DE200E7E82E820F2F825 /* FloatingTabBar.swift */,
+				7A960F4A0221E6C0B5BFB3F1 /* DesignSystemGallery.swift */,
+			);
+			path = DesignSystem;
 			sourceTree = "<group>";
 		};
 		493A41AB287408CC0030D12D /* Cells */ = {
@@ -640,6 +678,16 @@
 				A10000000000000000000018 /* DownloadManager.swift in Sources */,
 				A10000000000000000000026 /* NewEpisodesManager.swift in Sources */,
 				A10000000000000000000028 /* FreshOnAirRow.swift in Sources */,
+				419D25CCF99E8424B5ADC1AE /* OnAirTheme.swift in Sources */,
+				FF82252BCBFA1AD132DEBDA6 /* OnAirButtonStyles.swift in Sources */,
+				43D77A064E549DCA05296BC2 /* StatusBadges.swift in Sources */,
+				9D758593298CB73C8EC70684 /* Artwork.swift in Sources */,
+				E4FF71F789D05DE2430C3723 /* ArtworkTint.swift in Sources */,
+				CE46AE797EECCB65021123D6 /* EpisodeRow.swift in Sources */,
+				F5B41058C11F4A779E0ED0D1 /* TunerDial.swift in Sources */,
+				6C6D825C9091BF7714C6117F /* PillPicker.swift in Sources */,
+				D0F1E86C67BB6E30A3E73962 /* FloatingTabBar.swift in Sources */,
+				A6AC0D0791684F206F5841A6 /* DesignSystemGallery.swift in Sources */,
 				A1000000000000000000001A /* DownloadButton.swift in Sources */,
 				49456DE624B5B7710077CA12 /* PodcastViewModel.swift in Sources */,
 				D429ED3F20AB81FA008C66DD /* PodcastsApp.swift in Sources */,
