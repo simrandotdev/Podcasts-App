@@ -17,7 +17,7 @@ A search starts in the Home tab's search field and ends with the station grid sh
 3. If the trimmed text is longer than 2 characters, the view model calls `PodcastsManager.searchPodcasts(forValue:)`. Otherwise it calls `fetchPodcasts()`, which loads trending podcasts.
 4. `PodcastsManager` calls `PodcastsRepository.search(forValue:)`, which calls `APIService.fetchPodcastsAsync(searchText:)`.
 5. `APIService` requests `/v1/search` from the On Air API, which searches Podcast Index. In builds without the API's address, it requests `https://itunes.apple.com/search` instead. It decodes the response, skips results without a feed URL, and removes repeated feeds. It returns `[Podcast]`.
-6. Back in `HomeViewModel`, a request ID discards responses that a newer search has replaced. The view model maps the results to `PodcastViewModel` values and stores them, and because the grid observes them, it redraws under a Results heading.
+6. Back in `HomeViewModel`, a request ID discards responses that a newer search has replaced. The view model maps the results to `PodcastViewModel` values and stores them, and because the grid observes them, it redraws with the results.
 
 ### Play an Episode
 

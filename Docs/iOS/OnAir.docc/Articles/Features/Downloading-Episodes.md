@@ -12,7 +12,7 @@ Every episode is in one of four `DownloadState` values. `DownloadManager.state(f
 
 ![A state diagram. Not downloaded moves to Downloading with download. Downloading moves to Downloaded when finished, back to Not downloaded with cancel, or to Failed on an error. Failed moves back to Downloading with retry. Downloaded moves back to Not downloaded with remove. Notes explain that the background session keeps downloading while the app is suspended, and that Download on Wi-Fi Only holds downloads until Wi-Fi is available.](download-lifecycle)
 
-`DownloadButton` shows the state on rows and cards: a download arrow, a progress ring that cancels the download when tapped, a filled icon once it's downloaded, and a retry symbol after a failure. Rows that VoiceOver reads as one element offer the same actions as accessibility actions instead.
+`DownloadButton` shows the state on rows and cards: a download arrow, a progress ring that cancels the download when tapped, a checkmark once it's downloaded, and a retry symbol after a failure. Rows that VoiceOver reads as one element offer the same actions as accessibility actions instead.
 
 ### Start a Download
 
