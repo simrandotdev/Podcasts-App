@@ -42,6 +42,19 @@ final class PodcastDetailViewModelTests: XCTestCase {
         XCTAssertNil(sut.errorMessage)
     }
 
+    func test_episodeCount_whenListingHasNoTotal_countsLoadedEpisodes() async {
+        episodes.episodesByFeed[feed] = [makeEpisode("latest"), makeEpisode("older")]
+        let podcast = PodcastViewModel(title: "Show", author: "Host", image: "", totalEpisodes: 0, rssFeedUrl: feed)
+        let sut = PodcastDetailViewModel(podcast: podcast, podcastsManager: podcasts, episodesManager: episodes,
+                                         downloadManager: isolated.downloadManager(),
+                                         newEpisodesManager: isolated.newEpisodesManager())
+        XCTAssertEqual(sut.episodeCount, "")
+
+        await sut.load()
+
+        XCTAssertEqual(sut.episodeCount, "2 episodes")
+    }
+
     func test_failedLoad_exposesErrorAndEndsLoading() async {
         episodes.shouldFail = true
         let sut = makeViewModel()

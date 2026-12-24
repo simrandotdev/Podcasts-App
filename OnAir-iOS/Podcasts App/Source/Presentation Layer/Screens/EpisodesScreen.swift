@@ -114,7 +114,7 @@ struct EpisodesScreen: View {
                         .font(.display(.title))
                         .lineLimit(3)
                         .accessibilityAddTraits(.isHeader)
-                    Text([podcast.author, podcast.numberOfEpisodes].filter { !$0.isEmpty }.joined(separator: " · "))
+                    Text([podcast.author, viewModel.episodeCount].filter { !$0.isEmpty }.joined(separator: " · "))
                         .font(.subheadline)
                         .foregroundStyle(Color.inkSecondary)
                         .lineLimit(2)
