@@ -6,6 +6,7 @@ struct PodcastsScreen: View {
     @Environment(PlayerViewModel.self) private var player
     @Environment(NewEpisodesViewModel.self) private var newEpisodes
     let maximizePlayerView: (EpisodeViewModel?, [EpisodeViewModel]?) -> Void
+    @State private var isSearchPresented = false
 
     private let columns = [GridItem(.adaptive(minimum: 150), spacing: 16, alignment: .top)]
 
@@ -16,28 +17,28 @@ struct PodcastsScreen: View {
                 if !viewModel.isSearching && !newEpisodes.freshEpisodes.isEmpty {
                     VStack(alignment: .leading, spacing: 14) {
                         SectionHeader("Fresh on Air", detail: "\(newEpisodes.freshEpisodes.count) new")
-                            .padding(.horizontal, 20)
+                            .padding(.horizontal)
                         FreshOnAirRow(maximizePlayerView: maximizePlayerView)
                     }
                 }
                 if !viewModel.isSearching && !history.recentEpisodes.isEmpty {
                     VStack(alignment: .leading, spacing: 14) {
                         SectionHeader("Recently Played")
-                            .padding(.horizontal, 20)
+                            .padding(.horizontal)
                         RecentlyPlayedRow(episodes: history.recentEpisodes, maximizePlayerView: maximizePlayerView)
                     }
                 }
                 VStack(alignment: .leading, spacing: 14) {
                     if !viewModel.isSearching {
                         SectionHeader("Trending")
-                            .padding(.horizontal, 20)
+                            .padding(.horizontal)
                     }
                     if let error = viewModel.errorMessage {
                         VStack(alignment: .leading, spacing: 8) {
                             Text(error).foregroundStyle(Color.inkSecondary)
                             Button("Retry") { Task { await viewModel.fetchPodcasts() } }
                         }
-                        .padding(.horizontal, 20)
+                        .padding(.horizontal)
                     }
                     stationGrid
                 }
@@ -48,7 +49,16 @@ struct PodcastsScreen: View {
         // The dock stays put behind the keyboard, so scrolling results puts the keyboard away.
         .scrollDismissesKeyboard(.immediately)
         .navigationTitle("On Air")
-        .searchable(text: $viewModel.searchText)
+        .navigationBarTitleDisplayMode(.large)
+        // In the title's drawer on every iOS version. iOS 26 would otherwise put it at the bottom, behind the dock.
+        .searchable(text: $viewModel.searchText, isPresented: $isSearchPresented,
+                    placement: .navigationBarDrawer(displayMode: .automatic))
+        .toolbar {
+            // The drawer can start out hidden, so search always has a button too.
+            ToolbarItem(placement: .topBarTrailing) {
+                Button("Search", systemImage: "magnifyingglass") { isSearchPresented = true }
+            }
+        }
         .task { await viewModel.loadIfNeeded() }
         .task { await history.fetchHistory() }
         .refreshable {
@@ -78,6 +88,6 @@ struct PodcastsScreen: View {
                 .buttonStyle(.plain)
             }
         }
-        .padding(.horizontal, 20)
+        .padding(.horizontal)
     }
 }
