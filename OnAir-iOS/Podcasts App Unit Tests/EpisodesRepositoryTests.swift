@@ -51,6 +51,12 @@ final class EpisodesRepositoryTests: XCTestCase {
         XCTAssertEqual(saved.podcastFeedUrl, episode.podcastFeedUrl)
     }
 
+    func test_history_includesWhenEachEpisodeWasPlayed() async throws {
+        try await sut.saveInHistory(episode: makeEpisode("1"))
+        let saved = try await sut.fetchHistory().first
+        XCTAssertEqual(saved?.lastPlayedAt, clock)
+    }
+
     func test_historyWithoutFeedUrl_staysNil() async throws {
         try await sut.saveInHistory(episode: makeEpisode("legacy", podcastFeedUrl: nil))
         let saved = try await sut.fetchHistory().first

@@ -15,6 +15,8 @@ struct Episode : Codable {
     /// RSS feed URL of the podcast this episode belongs to (a favorite's `rssFeedUrl`).
     /// Nil for history entries saved before it was recorded.
     var podcastFeedUrl: String?
+    /// When the user last played it. Set only on episodes read from the listening history.
+    var lastPlayedAt: Date?
 
     init(title: String, subtitle: String, pubDate: Date, description: String, author: String, streamUrl: String,
          fileUrl: String? = nil, imageUrl: String? = nil, podcastFeedUrl: String? = nil) {
