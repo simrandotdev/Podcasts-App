@@ -50,13 +50,14 @@ struct EpisodesScreen: View {
                         .episodeRowActions(play: { play(episode) }, showDetails: { detailsEpisode = episode })
                 }
             }
-            .padding(.horizontal, 20)
+            .padding(.horizontal)
             .padding(.vertical)
             .frame(maxWidth: 700)
             .frame(maxWidth: .infinity)
         }
         .ignoresSafeArea(edges: isWide ? [] : .top)
         .canvasBackground()
+        .topScrollEdgeEffectHidden(!isWide && !showsBarTitle)
         .onScrollGeometryChange(for: Bool.self) { geometry in
             geometry.contentOffset.y > (isWide ? 80 : Self.heroHeight - 40)
         } action: { _, hasPassedTitle in

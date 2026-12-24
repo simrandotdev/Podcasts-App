@@ -64,6 +64,17 @@ extension View {
     }
 }
 
+extension View {
+    /// Keeps iOS 26's top blur off artwork that runs under the navigation bar.
+    @ViewBuilder func topScrollEdgeEffectHidden(_ isHidden: Bool) -> some View {
+        if #available(iOS 26, *) {
+            scrollEdgeEffectHidden(isHidden, for: .top)
+        } else {
+            self
+        }
+    }
+}
+
 enum OnAirAppearance {
     /// Gives system navigation bars the display typeface. Call once at launch.
     @MainActor static func configureNavigationBars() {
@@ -75,6 +86,6 @@ enum OnAirAppearance {
     private static func displayFont(_ style: UIFont.TextStyle, size: CGFloat, weight: UIFont.Weight) -> UIFont {
         // Navigation bar titles don't grow without limit; the cap keeps long titles on one line.
         UIFontMetrics(forTextStyle: style).scaledFont(for: .systemFont(ofSize: size, weight: weight, width: .expanded),
-                                                      maximumPointSize: size * 1.4)
+                                                      maximumPointSize: size * 1.15)
     }
 }

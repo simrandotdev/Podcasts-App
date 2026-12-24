@@ -70,9 +70,16 @@ struct OnboardingView: View {
                     .accessibilityHint("Closes the welcome tour")
             }
         }
-        .background { Self.panel.ignoresSafeArea() }
+        .background {
+            VStack(spacing: 0) {
+                Self.midnight
+                Self.panel
+            }
+            .ignoresSafeArea()
+        }
         .tint(Color.onAir)
         .preferredColorScheme(.dark)
+        .environment(\.colorScheme, .dark)
         .animation(reduceMotion ? nil : .smooth, value: selection)
         .animation(reduceMotion ? nil : .smooth, value: alerts)
     }
@@ -96,7 +103,10 @@ struct OnboardingView: View {
                 .frame(minHeight: proxy.size.height)
             }
             .scrollBounceBehavior(.basedOnSize)
+            .topScrollEdgeEffectHidden(true)
+            .ignoresSafeArea(edges: .top)
         }
+        .ignoresSafeArea(edges: .top)
     }
 
     private func words(for page: OnboardingPage) -> some View {
