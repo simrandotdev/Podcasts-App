@@ -99,6 +99,7 @@
 		D0F1E86C67BB6E30A3E73962 /* FloatingTabBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7A3DE200E7E82E820F2F825 /* FloatingTabBar.swift */; };
 		A6AC0D0791684F206F5841A6 /* DesignSystemGallery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A960F4A0221E6C0B5BFB3F1 /* DesignSystemGallery.swift */; };
 		69D4D28E7749E7B888498D4C /* DesignSystemTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01009919BAB7DDD11AD12AF0 /* DesignSystemTests.swift */; };
+		0F9B7640B60DC102BD0ABDB3 /* ShareBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5887E6CF239418BDBCE6C752 /* ShareBar.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -206,6 +207,7 @@
 		D7A3DE200E7E82E820F2F825 /* FloatingTabBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloatingTabBar.swift; sourceTree = "<group>"; };
 		7A960F4A0221E6C0B5BFB3F1 /* DesignSystemGallery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystemGallery.swift; sourceTree = "<group>"; };
 		01009919BAB7DDD11AD12AF0 /* DesignSystemTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystemTests.swift; sourceTree = "<group>"; };
+		5887E6CF239418BDBCE6C752 /* ShareBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareBar.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -369,6 +371,7 @@
 				03C8C35C9F214B89A1EAF6AF /* EpisodeRow.swift */,
 				F5E7015455BE82314D5948F8 /* TunerDial.swift */,
 				F6A4BF8B90E65820408FF0DE /* PillPicker.swift */,
+				5887E6CF239418BDBCE6C752 /* ShareBar.swift */,
 				D7A3DE200E7E82E820F2F825 /* FloatingTabBar.swift */,
 				7A960F4A0221E6C0B5BFB3F1 /* DesignSystemGallery.swift */,
 			);
@@ -690,6 +693,7 @@
 				CE46AE797EECCB65021123D6 /* EpisodeRow.swift in Sources */,
 				F5B41058C11F4A779E0ED0D1 /* TunerDial.swift in Sources */,
 				6C6D825C9091BF7714C6117F /* PillPicker.swift in Sources */,
+				0F9B7640B60DC102BD0ABDB3 /* ShareBar.swift in Sources */,
 				D0F1E86C67BB6E30A3E73962 /* FloatingTabBar.swift in Sources */,
 				A6AC0D0791684F206F5841A6 /* DesignSystemGallery.swift in Sources */,
 				A1000000000000000000001A /* DownloadButton.swift in Sources */,
