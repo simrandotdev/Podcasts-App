@@ -24,18 +24,16 @@ struct EpisodeDetailsSheet: View {
                     playButton
                     downloadControl
                     Divider()
-                    Text("SHOW NOTES")
-                        .font(.caption.weight(.heavy).monospaced())
-                        .foregroundStyle(Color.onAir)
-                        .accessibilityAddTraits(.isHeader)
+                    SectionHeader("Show Notes")
                     Text(showNotes)
                         .font(.body)
                         .foregroundStyle(showNotesAreEmpty ? .secondary : .primary)
                         .textSelection(.enabled)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
-                .padding()
+                .padding(20)
             }
+            .canvasBackground()
             .navigationTitle("Episode")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -50,29 +48,26 @@ struct EpisodeDetailsSheet: View {
 
     private var header: some View {
         HStack(alignment: .top, spacing: 14) {
-            PodcastArtwork(urlString: episode.imageUrl ?? fallbackImageUrl)
-                .frame(width: 88, height: 88)
-                .background(Color.gray.opacity(0.3))
-                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+            ArtworkTile(urlString: episode.imageUrl ?? fallbackImageUrl, side: 96)
             VStack(alignment: .leading, spacing: 4) {
+                Text(episode.title)
+                    .font(.display(.headline))
+                    .fixedSize(horizontal: false, vertical: true)
                 if !episode.author.isEmpty {
-                    Text(episode.author.uppercased())
-                        .font(.caption.weight(.heavy).monospaced())
-                        .foregroundStyle(Color.onAir)
+                    Text(episode.author)
+                        .font(.subheadline)
+                        .foregroundStyle(Color.inkSecondary)
                         .lineLimit(2)
                 }
-                Text(episode.title)
-                    .font(.headline)
-                    .fixedSize(horizontal: false, vertical: true)
                 Text(episode.formattedDateString)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.inkSecondary)
                 if let progress, progress > 0 {
                     HStack(spacing: 8) {
-                        ProgressView(value: progress).tint(Color.onAir)
-                        Text(progress >= 0.99 ? "Finished" : "\(Int(progress * 100))% played")
+                        PlaybackProgressBar(value: progress)
+                        Text(player.progressText(for: episode) ?? "")
                             .font(.caption2.monospacedDigit())
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.inkSecondary)
                             .fixedSize()
                     }
                     .padding(.top, 2)
@@ -88,24 +83,20 @@ struct EpisodeDetailsSheet: View {
             play()
         } label: {
             Label(playTitle, systemImage: isCurrentAndPlaying ? "waveform" : "play.fill")
-                .font(.headline)
-                .foregroundStyle(.white)
-                .frame(maxWidth: .infinity, minHeight: 48)
-                .background(Color.onAir, in: Capsule())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.onAirPrimary)
     }
 
     @ViewBuilder private var downloadControl: some View {
         switch downloads.state(for: episode) {
         case .notDownloaded:
-            secondaryButton("Download", systemImage: "arrow.down.circle") { downloads.download(episode) }
+            secondaryButton("Download", systemImage: "arrow.down.to.line") { downloads.download(episode) }
         case .downloading(let fraction):
             HStack(spacing: 12) {
                 ProgressView(value: fraction).tint(Color.onAir)
                 Text("\(Int(fraction * 100))%")
                     .font(.subheadline.monospacedDigit())
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.inkSecondary)
                 Button("Cancel") { downloads.cancel(episode) }
                     .font(.subheadline.weight(.semibold))
             }
@@ -127,7 +118,7 @@ struct EpisodeDetailsSheet: View {
             VStack(alignment: .leading, spacing: 6) {
                 Text(message)
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.inkSecondary)
                 secondaryButton("Try Again", systemImage: "arrow.clockwise") { downloads.download(episode) }
             }
         }
@@ -136,12 +127,8 @@ struct EpisodeDetailsSheet: View {
     private func secondaryButton(_ title: String, systemImage: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
             Label(title, systemImage: systemImage)
-                .font(.headline)
-                .foregroundStyle(Color.onAir)
-                .frame(maxWidth: .infinity, minHeight: 44)
-                .background(Color.onAir.opacity(0.12), in: Capsule())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(.onAirSecondary)
     }
 
     private var progress: Double? { player.progress(for: episode) }

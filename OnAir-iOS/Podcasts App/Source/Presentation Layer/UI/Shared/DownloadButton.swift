@@ -4,7 +4,7 @@ import SwiftUI
 struct DownloadButton: View {
     @Environment(DownloadsViewModel.self) private var downloads
     let episode: EpisodeViewModel
-    /// Draws the icon on a small material disc, for overlaying on artwork.
+    /// Uses a material disc, which reads on any artwork, instead of the raised one.
     var onArtwork = false
 
     var body: some View {
@@ -13,7 +13,7 @@ struct DownloadButton: View {
             switch state {
             case .notDownloaded:
                 Button { downloads.download(episode) } label: {
-                    Image(systemName: "arrow.down.circle")
+                    Image(systemName: "arrow.down.to.line")
                 }
                 .accessibilityLabel("Download")
             case .downloading(let progress):
@@ -34,7 +34,7 @@ struct DownloadButton: View {
                 .accessibilityLabel("Cancel download")
                 .accessibilityValue("\(Int(progress * 100)) percent")
             case .downloaded:
-                Image(systemName: "arrow.down.circle.fill")
+                Image(systemName: "checkmark")
                     .accessibilityLabel("Downloaded")
             case .failed:
                 Button { downloads.download(episode) } label: {
@@ -43,12 +43,11 @@ struct DownloadButton: View {
                 .accessibilityLabel("Download failed. Try again")
             }
         }
-        .font(onArtwork ? .body : .title3)
-        .foregroundStyle(state == .downloaded ? Color.onAir : (onArtwork ? Color.primary : Color.secondary))
-        .frame(width: onArtwork ? 30 : nil, height: onArtwork ? 30 : nil)
-        .background {
-            if onArtwork { Circle().fill(.regularMaterial) }
-        }
+        .font(.footnote.weight(.bold))
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+        .foregroundStyle(state == .downloaded ? Color.onAir : Color.primary)
+        .frame(width: 36, height: 36)
+        .background(onArtwork ? AnyShapeStyle(.regularMaterial) : AnyShapeStyle(Color.surfaceRaised), in: Circle())
         .frame(width: 44, height: 44)
         .contentShape(Rectangle())
         .buttonStyle(.plain)
