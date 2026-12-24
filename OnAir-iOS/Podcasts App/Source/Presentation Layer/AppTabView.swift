@@ -12,16 +12,21 @@ struct AppTabView: View {
     @State private var isPlayerExpanded = false
     @State private var selection: AppSection? = .home
 
+    /// Goes up when the current tab is tapped again, which returns that tab to its first screen.
+    @State private var resets: [AppSection: Int] = [:]
+
     private enum AppSection: String, CaseIterable, Identifiable {
         case home = "Home", favorites = "Favorites", history = "Recently Played", downloads = "Downloads",
              settings = "Settings"
         var id: String { rawValue }
+        /// Short enough for the tab bar.
+        var tabTitle: String { self == .history ? "Recent" : rawValue }
         var symbol: String {
             switch self {
-            case .home: return "magnifyingglass"
-            case .favorites: return "heart.fill"
-            case .history: return "music.mic"
-            case .downloads: return "arrow.down.circle"
+            case .home: return "house"
+            case .favorites: return "heart"
+            case .history: return "clock"
+            case .downloads: return "arrow.down.to.line"
             case .settings: return "gearshape"
             }
         }
@@ -36,12 +41,13 @@ struct AppTabView: View {
                             Label(section.rawValue, systemImage: section.symbol)
                         }
                     }
+                    .canvasBackground()
                     .navigationTitle("Menu")
                 } detail: {
                     NavigationStack {
                         screen(selection ?? .home)
                     }
-                    .safeAreaInset(edge: .bottom, spacing: 0) { miniPlayer }
+                    .safeAreaInset(edge: .bottom, spacing: 0) { dock(showsTabs: false) }
                 }
             } else {
                 TabView(selection: $selection) {
@@ -49,8 +55,11 @@ struct AppTabView: View {
                         NavigationStack {
                             screen(section)
                         }
-                        .safeAreaInset(edge: .bottom, spacing: 0) { miniPlayer }
-                        .tabItem { Label(section.rawValue, systemImage: section.symbol) }
+                        .id(resets[section, default: 0])
+                        .safeAreaInset(edge: .bottom, spacing: 0) { dock(showsTabs: true) }
+                        // The dock stays behind the keyboard, as the system tab bar does.
+                        .ignoresSafeArea(.keyboard, edges: .bottom)
+                        .toolbarVisibility(.hidden, for: .tabBar)
                         .tag(Optional(section))
                     }
                 }
@@ -82,10 +91,40 @@ struct AppTabView: View {
         }
     }
 
+    /// The floating mini player and tab bar. Content scrolls behind them and fades out.
     @ViewBuilder
-    private var miniPlayer: some View {
-        if player.episode != nil {
-            MiniPlayerView { isPlayerExpanded = true }
+    private func dock(showsTabs: Bool) -> some View {
+        if showsTabs || player.episode != nil {
+            VStack(spacing: 8) {
+                if player.episode != nil {
+                    MiniPlayerView { isPlayerExpanded = true }
+                }
+                if showsTabs {
+                    FloatingTabBar(items: AppSection.allCases.map {
+                        .init(tab: $0, title: $0.tabTitle, systemImage: $0.symbol)
+                    }, selection: selection ?? .home, onSelect: select)
+                }
+            }
+            .frame(maxWidth: 560)
+            .padding(.horizontal, 14)
+            .padding(.top, 12)
+            .padding(.bottom, 4)
+            .frame(maxWidth: .infinity)
+            .background {
+                LinearGradient(stops: [.init(color: Color.canvas.opacity(0), location: 0),
+                                       .init(color: Color.canvas, location: 0.6)],
+                               startPoint: .top, endPoint: .bottom)
+                    .ignoresSafeArea()
+                    .allowsHitTesting(false)
+            }
+        }
+    }
+
+    private func select(_ section: AppSection) {
+        if selection == section {
+            resets[section, default: 0] += 1
+        } else {
+            selection = section
         }
     }
 
