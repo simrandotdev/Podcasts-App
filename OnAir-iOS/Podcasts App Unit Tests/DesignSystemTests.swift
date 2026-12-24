@@ -56,6 +56,27 @@ final class DesignSystemTests: XCTestCase {
         XCTAssertNil(ArtworkTint.color(from: image(.white)))
     }
 
+    // MARK: - Share bar
+
+    func test_shareBarWidths_fillTheBarInProportion() {
+        let widths = ShareBar.widths(for: [10, 30, 0], in: 203, gap: 3)
+        XCTAssertEqual(widths.count, 2)
+        XCTAssertEqual(widths.reduce(0, +) + 3, 203, accuracy: 0.01)
+        XCTAssertEqual(widths[0], 148, accuracy: 0.01)
+    }
+
+    func test_shareBarWidths_whenPartsDontFit_mergesTheSmallest() {
+        let widths = ShareBar.widths(for: Array(repeating: 1, count: 100), in: 67, gap: 3)
+        XCTAssertEqual(widths.count, 10)
+        XCTAssertEqual(widths.reduce(0, +) + 27, 67, accuracy: 0.01)
+        XCTAssertTrue(widths.allSatisfy { $0 >= 4 })
+    }
+
+    func test_shareBarWidths_whenEmpty_isEmpty() {
+        XCTAssertTrue(ShareBar.widths(for: [], in: 200, gap: 3).isEmpty)
+        XCTAssertTrue(ShareBar.widths(for: [0], in: 200, gap: 3).isEmpty)
+    }
+
     // MARK: - Contrast
 
     func test_textColors_areReadableInLightAndDark() {

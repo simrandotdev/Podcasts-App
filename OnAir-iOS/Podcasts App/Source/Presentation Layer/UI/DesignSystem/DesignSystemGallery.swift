@@ -43,6 +43,7 @@ private struct DesignSystemGallery: View {
                                 preset: 2, newCount: 2)
                 }
                 BigNumber(value: "486", unit: "MB")
+                ShareBar(amounts: [142, 118, 96, 74, 56])
                 EmptyStateView(systemImage: "radio", title: "No presets yet", message: "Saved shows appear here.")
                 FloatingTabBar(items: [.init(tab: "Home", title: "Home", systemImage: "house"),
                                        .init(tab: "Favorites", title: "Favorites", systemImage: "heart")],
