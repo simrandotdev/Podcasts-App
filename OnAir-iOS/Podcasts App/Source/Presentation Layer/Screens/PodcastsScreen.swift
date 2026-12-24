@@ -7,37 +7,46 @@ struct PodcastsScreen: View {
     @Environment(NewEpisodesViewModel.self) private var newEpisodes
     let maximizePlayerView: (EpisodeViewModel?, [EpisodeViewModel]?) -> Void
 
-    private let columns = [GridItem(.adaptive(minimum: 150), spacing: 12)]
+    private let columns = [GridItem(.adaptive(minimum: 150), spacing: 16, alignment: .top)]
 
     var body: some View {
         @Bindable var viewModel = viewModel
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 24) {
+            LazyVStack(alignment: .leading, spacing: 30) {
                 if !viewModel.isSearching && !newEpisodes.freshEpisodes.isEmpty {
-                    VStack(alignment: .leading, spacing: 8) {
-                        sectionHeader("Fresh on Air")
+                    VStack(alignment: .leading, spacing: 14) {
+                        SectionHeader("Fresh on Air", detail: "\(newEpisodes.freshEpisodes.count) new")
+                            .padding(.horizontal, 20)
                         FreshOnAirRow(maximizePlayerView: maximizePlayerView)
                     }
                 }
                 if !viewModel.isSearching && !history.recentEpisodes.isEmpty {
-                    VStack(alignment: .leading, spacing: 8) {
-                        sectionHeader("Recently Played")
+                    VStack(alignment: .leading, spacing: 14) {
+                        SectionHeader("Recently Played")
+                            .padding(.horizontal, 20)
                         RecentlyPlayedRow(episodes: history.recentEpisodes, maximizePlayerView: maximizePlayerView)
                     }
                 }
-                VStack(alignment: .leading, spacing: 8) {
+                VStack(alignment: .leading, spacing: 14) {
+                    if !viewModel.isSearching {
+                        SectionHeader("Trending")
+                            .padding(.horizontal, 20)
+                    }
                     if let error = viewModel.errorMessage {
                         VStack(alignment: .leading, spacing: 8) {
-                            Text(error).foregroundStyle(.secondary)
+                            Text(error).foregroundStyle(Color.inkSecondary)
                             Button("Retry") { Task { await viewModel.fetchPodcasts() } }
                         }
-                        .padding(.horizontal)
+                        .padding(.horizontal, 20)
                     }
                     stationGrid
                 }
             }
             .padding(.vertical)
         }
+        .canvasBackground()
+        // The dock stays put behind the keyboard, so scrolling results puts the keyboard away.
+        .scrollDismissesKeyboard(.immediately)
         .navigationTitle("On Air")
         .searchable(text: $viewModel.searchText)
         .task { await viewModel.loadIfNeeded() }
@@ -50,7 +59,7 @@ struct PodcastsScreen: View {
     }
 
     private var stationGrid: some View {
-        LazyVGrid(columns: columns, spacing: 12) {
+        LazyVGrid(columns: columns, spacing: 22) {
             if viewModel.isLoading && viewModel.podcasts.isEmpty {
                 ForEach(0..<8, id: \.self) { _ in
                     StationTile(title: "Podcast title", author: "Author", imageUrl: "", isOnAir: false)
@@ -69,13 +78,6 @@ struct PodcastsScreen: View {
                 .buttonStyle(.plain)
             }
         }
-        .padding(.horizontal)
-    }
-
-    private func sectionHeader(_ title: String) -> some View {
-        Text(title)
-            .font(.title2.bold())
-            .padding(.horizontal)
-            .accessibilityAddTraits(.isHeader)
+        .padding(.horizontal, 20)
     }
 }

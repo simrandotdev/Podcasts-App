@@ -14,11 +14,12 @@ struct RecentlyPlayedRow: View {
         ScrollView(.horizontal, showsIndicators: false) {
             LazyHStack(alignment: .top, spacing: 12) {
                 ForEach(episodes, id: \.streamUrl) { episode in
-                    RecentEpisodeCard(episode: episode, progress: player.progress(for: episode))
+                    RecentEpisodeCard(episode: episode, progress: player.progress(for: episode),
+                                      status: player.progressText(for: episode) ?? "Not started")
                         .episodeRowActions(play: { resume(episode) }, showDetails: { detailsEpisode = episode })
                 }
             }
-            .padding(.horizontal)
+            .padding(.horizontal, 20)
         }
         .sheet(item: $detailsEpisode) { episode in
             EpisodeDetailsSheet(episode: episode) { resume(episode) }
@@ -34,40 +35,33 @@ struct RecentlyPlayedRow: View {
 
 struct RecentEpisodeCard: View {
     @Environment(DownloadsViewModel.self) private var downloads
-    @ScaledMetric(relativeTo: .caption) private var width: CGFloat = 140
+    @ScaledMetric(relativeTo: .caption) private var width: CGFloat = 256
     let episode: EpisodeViewModel
     let progress: Double?
+    let status: String
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            PodcastArtwork(urlString: episode.imageUrl)
-                .aspectRatio(1, contentMode: .fit)
-                .background(Color.gray.opacity(0.3))
-                .cornerRadius(10)
-                .overlay(alignment: .bottomTrailing) {
-                    DownloadButton(episode: episode, onArtwork: true)
-                }
-            ProgressView(value: progress ?? 0)
-                .progressViewStyle(.linear)
-            Text(episode.title)
-                .font(.caption.weight(.semibold))
-                .lineLimit(2)
-                .multilineTextAlignment(.leading)
-                .fixedSize(horizontal: false, vertical: true)
+        HStack(spacing: 12) {
+            ArtworkTile(urlString: episode.imageUrl, side: 60)
+            VStack(alignment: .leading, spacing: 7) {
+                Text(episode.title)
+                    .font(.subheadline.weight(.semibold))
+                PlaybackProgressBar(value: progress ?? 0)
+                Text(status)
+                    .font(.caption.monospacedDigit())
+                    .foregroundStyle(Color.inkSecondary)
+            }
+            .lineLimit(1)
         }
+        .surfaceCard(padding: 10, cornerRadius: 20)
         .frame(width: width)
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(episode.title)
-        .accessibilityValue([progressDescription, downloads.state(for: episode).statusDescription]
+        .accessibilityValue([status, downloads.state(for: episode).statusDescription]
             .compactMap { $0 }.joined(separator: ", "))
         .accessibilityHint("Resumes playback")
         .accessibilityAddTraits(.isButton)
         .downloadAccessibilityActions(episode, downloads: downloads)
-    }
-
-    private var progressDescription: String {
-        guard let progress else { return "Not started" }
-        return progress >= 0.99 ? "Finished" : "\(Int(progress * 100)) percent played"
     }
 }
