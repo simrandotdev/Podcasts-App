@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Listening history styled as a station's broadcast log, newest first.
+/// Listening history grouped by day, newest first, led by the episode to pick up again.
 struct RecentlyPlayedEpisodesScreen: View {
     @Environment(HistoryViewModel.self) private var history
     @Environment(PlayerViewModel.self) private var player
@@ -9,26 +9,38 @@ struct RecentlyPlayedEpisodesScreen: View {
     @State private var detailsEpisode: EpisodeViewModel?
 
     var body: some View {
+        // Worked out once per update: both need progress for every episode.
+        let resumable = resumableEpisode
+        let sections = HistoryViewModel.sections(history.episodes.filter { $0.streamUrl != resumable?.streamUrl })
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 10) {
+            LazyVStack(alignment: .leading, spacing: 18) {
                 if let error = history.errorMessage {
-                    Text(error).foregroundStyle(.secondary)
+                    Text(error).foregroundStyle(Color.inkSecondary)
                 }
                 if history.episodes.isEmpty {
-                    emptyState
-                } else {
-                    Text("Broadcast Log")
-                        .font(.title2.bold())
-                        .accessibilityAddTraits(.isHeader)
-                    ForEach(history.episodes, id: \.streamUrl) { episode in
+                    EmptyStateView(systemImage: "dot.radiowaves.left.and.right", title: "Nothing on the log yet",
+                                   message: "Episodes you play will appear here.")
+                }
+                if let resumable {
+                    ResumeCard(episode: resumable, status: player.progressText(for: resumable) ?? "") { resume(resumable) }
+                        .onLongPressGesture(minimumDuration: 0.4) { detailsEpisode = resumable }
+                        .accessibilityAction(named: "Show Details") { detailsEpisode = resumable }
+                }
+                ForEach(sections) { section in
+                    SectionHeader(section.title)
+                        .padding(.top, 10)
+                    ForEach(section.episodes) { episode in
                         LogEntryRow(episode: episode, isOnAir: player.isOnAir(episode),
-                                    progress: player.progress(for: episode))
+                                    progress: player.progress(for: episode),
+                                    status: player.progressText(for: episode) ?? "Not started")
                             .episodeRowActions(play: { resume(episode) }, showDetails: { detailsEpisode = episode })
                     }
                 }
             }
-            .padding()
+            .padding(.horizontal, 20)
+            .padding(.vertical)
         }
+        .canvasBackground()
         .navigationTitle("Recently Played")
         .sheet(item: $detailsEpisode) { episode in
             EpisodeDetailsSheet(episode: episode) { resume(episode) }
@@ -44,20 +56,45 @@ struct RecentlyPlayedEpisodesScreen: View {
         maximizePlayerView(episode, history.episodes)
     }
 
-    private var emptyState: some View {
-        VStack(spacing: 12) {
-            Image(systemName: "dot.radiowaves.left.and.right")
-                .font(.system(size: 48))
-                .foregroundStyle(Color.onAir)
-                .accessibilityHidden(true)
-            Text("Nothing on the log yet")
-                .font(.headline)
-            Text("Episodes you play will appear here.")
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
+    /// The latest unfinished episode, unless it's already in the player.
+    private var resumableEpisode: EpisodeViewModel? {
+        history.episodes.first { episode in
+            guard episode.streamUrl != player.episode?.streamUrl,
+                  let progress = player.progress(for: episode) else { return false }
+            return progress > 0 && progress < 0.99
         }
-        .padding(32)
-        .frame(maxWidth: .infinity)
+    }
+}
+
+/// The episode to pick up again, on a card in its artwork's color.
+private struct ResumeCard: View {
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    let episode: EpisodeViewModel
+    let status: String
+    let resume: () -> Void
+
+    var body: some View {
+        let layout = dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 16)) : AnyLayout(HStackLayout(spacing: 16))
+        layout {
+            ArtworkTile(urlString: episode.imageUrl, side: 112)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(status)
+                    .font(.footnote.weight(.semibold).monospacedDigit())
+                    .foregroundStyle(.white.opacity(0.78))
+                Text(episode.title)
+                    .font(.display(.headline))
+                    .lineLimit(2)
+                Button("Resume", systemImage: "play.fill", action: resume)
+                    .buttonStyle(OnAirButtonStyle(fillsWidth: false))
+                    .padding(.top, 8)
+                    .accessibilityLabel("Resume \(episode.title)")
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .foregroundStyle(.white)
+        .padding(16)
+        .artworkTintedBackground(episode.imageUrl, cornerRadius: 28)
     }
 }
 
@@ -66,52 +103,14 @@ private struct LogEntryRow: View {
     let episode: EpisodeViewModel
     let isOnAir: Bool
     let progress: Double?
+    let status: String
 
     var body: some View {
-        HStack(alignment: .top, spacing: 12) {
-            PodcastArtwork(urlString: episode.imageUrl)
-                .frame(width: 72, height: 72)
-                .background(Color.gray.opacity(0.3))
-                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-
-            VStack(alignment: .leading, spacing: 4) {
-                HStack(spacing: 6) {
-                    if !episode.author.isEmpty {
-                        Text(episode.author.uppercased())
-                            .font(.caption2.weight(.heavy).monospaced())
-                            .foregroundStyle(Color.onAir)
-                            .lineLimit(1)
-                    }
-                    Spacer(minLength: 0)
-                    if isOnAir { OnAirBadge() }
-                }
-                Text(episode.title)
-                    .font(.subheadline.weight(.semibold))
-                    .lineLimit(2)
-                    .multilineTextAlignment(.leading)
-                HStack(spacing: 8) {
-                    ProgressView(value: progress ?? 0)
-                        .tint(Color.onAir)
-                    Text(status)
-                        .font(.caption2.monospacedDigit())
-                        .foregroundStyle(.secondary)
-                        .fixedSize()
-                }
-                Text(episode.formattedDateString)
-                    .font(.caption2)
-                    .foregroundStyle(.secondary)
-            }
-
+        EpisodeRow(title: episode.title,
+                   detail: [episode.author, status].filter { !$0.isEmpty }.joined(separator: " · "),
+                   imageUrl: episode.imageUrl, progress: isFinished ? nil : progress, isOnAir: isOnAir) {
             DownloadButton(episode: episode)
-                .padding(.vertical, -6)
         }
-        .padding(10)
-        .background(Color.gray.opacity(0.15), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-        .overlay {
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .strokeBorder(Color.onAir, lineWidth: isOnAir ? 2 : 0)
-        }
-        .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(episode.title), \(episode.author)")
         .accessibilityValue([isOnAir ? "On air" : nil, status, downloads.state(for: episode).statusDescription]
@@ -121,8 +120,5 @@ private struct LogEntryRow: View {
         .downloadAccessibilityActions(episode, downloads: downloads)
     }
 
-    private var status: String {
-        guard let progress else { return "Not started" }
-        return progress >= 0.99 ? "Finished" : "\(Int(progress * 100))% played"
-    }
+    private var isFinished: Bool { (progress ?? 0) >= 0.99 }
 }
