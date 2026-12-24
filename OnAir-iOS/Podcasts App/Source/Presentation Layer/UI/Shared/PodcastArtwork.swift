@@ -10,11 +10,14 @@ struct PodcastArtwork: View {
             } else {
                 ZStack {
                     Color.surfaceRaised
-                    Image(systemName: "mic.fill")
-                        .resizable()
-                        .scaledToFit()
-                        .padding(20)
-                        .foregroundStyle(Color.inkSecondary)
+                    GeometryReader { proxy in
+                        Image(systemName: "mic.fill")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: proxy.size.width * 0.34, height: proxy.size.height * 0.34)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            .foregroundStyle(Color.inkSecondary.opacity(0.6))
+                    }
                 }
             }
         }

@@ -112,7 +112,7 @@ struct AppTabView: View {
             .frame(maxWidth: .infinity)
             .background {
                 LinearGradient(stops: [.init(color: Color.canvas.opacity(0), location: 0),
-                                       .init(color: Color.canvas, location: 0.6)],
+                                       .init(color: Color.canvas, location: 0.3)],
                                startPoint: .top, endPoint: .bottom)
                     .ignoresSafeArea()
                     .allowsHitTesting(false)
