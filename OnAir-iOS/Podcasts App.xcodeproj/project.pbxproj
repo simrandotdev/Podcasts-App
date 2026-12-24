@@ -98,6 +98,7 @@
 		6C6D825C9091BF7714C6117F /* PillPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6A4BF8B90E65820408FF0DE /* PillPicker.swift */; };
 		D0F1E86C67BB6E30A3E73962 /* FloatingTabBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7A3DE200E7E82E820F2F825 /* FloatingTabBar.swift */; };
 		A6AC0D0791684F206F5841A6 /* DesignSystemGallery.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A960F4A0221E6C0B5BFB3F1 /* DesignSystemGallery.swift */; };
+		69D4D28E7749E7B888498D4C /* DesignSystemTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01009919BAB7DDD11AD12AF0 /* DesignSystemTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -204,6 +205,7 @@
 		F6A4BF8B90E65820408FF0DE /* PillPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PillPicker.swift; sourceTree = "<group>"; };
 		D7A3DE200E7E82E820F2F825 /* FloatingTabBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloatingTabBar.swift; sourceTree = "<group>"; };
 		7A960F4A0221E6C0B5BFB3F1 /* DesignSystemGallery.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystemGallery.swift; sourceTree = "<group>"; };
+		01009919BAB7DDD11AD12AF0 /* DesignSystemTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystemTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -242,6 +244,7 @@
 				76B7EDD597DC9C1A57DCA4EF /* FavoritesViewModelTests.swift */,
 				1ED7CFE83A69DA06F3D4EA53 /* PodcastDetailViewModelTests.swift */,
 				3E734BBA942F69FD835984C8 /* HistoryViewModelTests.swift */,
+				01009919BAB7DDD11AD12AF0 /* DesignSystemTests.swift */,
 				9334A30F39C3BF2C8E30D700 /* PlayerViewModelTests.swift */,
 				8CDE1F29795F34564AD027F8 /* DownloadsViewModelTests.swift */,
 				F6F35325332489A5DD1B1CA9 /* NewEpisodesViewModelTests.swift */,
@@ -625,6 +628,7 @@
 				7A5D65296C10AFF15F3A11E3 /* FavoritesViewModelTests.swift in Sources */,
 				5084E8DE0BF6B9ABE4B916EC /* PodcastDetailViewModelTests.swift in Sources */,
 				9E0965A9F0ED7DFCF154FC02 /* HistoryViewModelTests.swift in Sources */,
+				69D4D28E7749E7B888498D4C /* DesignSystemTests.swift in Sources */,
 				DDA0938E812BA78CC83B8CF8 /* PlayerViewModelTests.swift in Sources */,
 				CB66282E99DA40F87C3B9142 /* DownloadsViewModelTests.swift in Sources */,
 				E93502A42487346A31A9ADC0 /* NewEpisodesViewModelTests.swift in Sources */,
