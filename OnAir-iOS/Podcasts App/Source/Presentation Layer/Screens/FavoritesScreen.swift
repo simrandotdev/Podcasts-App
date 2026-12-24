@@ -34,7 +34,7 @@ struct FavoritesScreen: View {
                         }
                         presetGrid
                     }
-                    .padding(.horizontal, 20)
+                    .padding(.horizontal)
                     .padding(.vertical)
                 }
             }

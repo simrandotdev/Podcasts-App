@@ -19,7 +19,7 @@ struct RecentlyPlayedRow: View {
                         .episodeRowActions(play: { resume(episode) }, showDetails: { detailsEpisode = episode })
                 }
             }
-            .padding(.horizontal, 20)
+            .padding(.horizontal)
         }
         .sheet(item: $detailsEpisode) { episode in
             EpisodeDetailsSheet(episode: episode) { resume(episode) }
@@ -54,7 +54,7 @@ struct RecentEpisodeCard: View {
             .lineLimit(1)
         }
         .surfaceCard(padding: 10, cornerRadius: 20)
-        .frame(width: width)
+        .frame(width: min(width, 330))
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(episode.title)

@@ -50,6 +50,7 @@ struct PlaybackProgressBar: View {
 
 /// An episode in a list: artwork, title, one line of detail, optional progress, and a trailing control.
 struct EpisodeRow<Trailing: View>: View {
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     let title: String
     let detail: String
     let imageUrl: String?
@@ -69,7 +70,7 @@ struct EpisodeRow<Trailing: View>: View {
                 Text(detail)
                     .font(.footnote.monospacedDigit())
                     .foregroundStyle(Color.inkSecondary)
-                    .lineLimit(1)
+                    .lineLimit(dynamicTypeSize.isAccessibilitySize ? 2 : 1)
                 if let progress {
                     PlaybackProgressBar(value: progress)
                         .padding(.top, 5)

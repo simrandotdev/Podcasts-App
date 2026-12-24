@@ -17,7 +17,7 @@ struct FreshOnAirRow: View {
                         .episodeRowActions(play: { play(fresh.episode) }, showDetails: { detailsEpisode = fresh.episode })
                 }
             }
-            .padding(.horizontal, 20)
+            .padding(.horizontal)
         }
         .sheet(item: $detailsEpisode) { episode in
             EpisodeDetailsSheet(episode: episode) { play(episode) }
@@ -54,7 +54,7 @@ private struct FreshEpisodeCard: View {
                 .lineLimit(1)
         }
         .multilineTextAlignment(.leading)
-        .frame(width: width)
+        .frame(width: min(width, 300))
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("New from \(fresh.podcastTitle): \(episode.title)")

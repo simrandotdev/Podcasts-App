@@ -57,7 +57,7 @@ struct StationTile: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title)
                         .font(.subheadline.weight(.semibold))
-                        .lineLimit(preset == nil ? 2 : 1)
+                        .lineLimit(2)
                     if !author.isEmpty {
                         Text(author)
                             .font(.footnote)
