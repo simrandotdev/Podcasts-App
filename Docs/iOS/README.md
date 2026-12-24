@@ -45,4 +45,4 @@ The script needs only Python 3. It writes a light and a dark version of each dia
 
 ## Keep the Documentation Current
 
-When a change to the app affects behavior that an article describes, update the article in the same pull request. The screenshots came from a device running the app and are stored at 600 pixels wide.
+When a change to the app affects behavior that an article describes, update the article in the same pull request. The screenshots show the app's screens in the simulator with made-up podcasts, and are stored at 600 pixels wide.
