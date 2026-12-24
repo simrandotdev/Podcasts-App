@@ -16,6 +16,7 @@ struct TunerDial: View {
 
     @Environment(\.isEnabled) private var isEnabled
     @State private var dragStart: Double?
+    @GestureState private var isTouching = false
 
     var body: some View {
         GeometryReader { proxy in
@@ -27,6 +28,7 @@ struct TunerDial: View {
                 )
                 .simultaneousGesture(
                     DragGesture(minimumDistance: 8)
+                        .updating($isTouching) { _, state, _ in state = true }
                         .onChanged { drag in
                             guard dragStart != nil || abs(drag.translation.width) > abs(drag.translation.height) else { return }
                             let start = dragStart ?? value
@@ -43,6 +45,12 @@ struct TunerDial: View {
                 )
         }
         .frame(height: 56)
+        // The system can cancel a drag without ending it; settle where the needle is.
+        .onChange(of: isTouching) { _, isTouching in
+            guard !isTouching, dragStart != nil else { return }
+            dragStart = nil
+            onCommit(value)
+        }
         .opacity(isEnabled ? 1 : 0.5)
         // Media timelines run left to right in every language.
         .environment(\.layoutDirection, .leftToRight)

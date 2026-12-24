@@ -10,27 +10,22 @@ struct PlayerDetailsView: View {
     @State private var dragOffset: CGFloat = 0
 
     var body: some View {
-        VStack {
-            VStack(spacing: 2) {
-                Capsule()
-                    .fill(Color.secondary.opacity(0.5))
-                    .frame(width: 40, height: 5)
-                    .accessibilityHidden(true)
-                HStack {
-                    Button(action: minimize) {
-                        Label("Minimize player", systemImage: "chevron.down")
-                    }
-                    Spacer()
-                    statusBadge
-                    Spacer()
-                    Button { player.close() } label: {
-                        Label("Close player", systemImage: "xmark")
-                    }
+        VStack(spacing: 0) {
+            HStack {
+                Button(action: minimize) {
+                    Label("Minimize player", systemImage: "chevron.down")
                 }
-                .labelStyle(.iconOnly)
-                .buttonStyle(PlayerButtonStyle())
-                .padding(.horizontal)
+                Spacer()
+                statusBadge
+                Spacer()
+                Button { player.close() } label: {
+                    Label("Close player", systemImage: "xmark")
+                }
             }
+            .font(.body.weight(.semibold))
+            .buttonStyle(PlayerCircleStyle())
+            .padding(.horizontal, 20)
+            .padding(.vertical, 8)
             // Like a navigation bar, the top bar's chrome stops growing at the largest text sizes
             // so it always fits the screen.
             .dynamicTypeSize(...DynamicTypeSize.accessibility1)
@@ -38,108 +33,118 @@ struct PlayerDetailsView: View {
             .gesture(dismissDrag)
 
             ScrollView {
-                VStack(spacing: 24) {
-                    PodcastArtwork(urlString: player.episode?.imageUrl)
-                        .aspectRatio(1, contentMode: .fit)
-                        .frame(maxWidth: 300)
-                        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
-                        .overlay {
-                            // Same "on air" ring as the station tiles on the Podcasts screen.
-                            RoundedRectangle(cornerRadius: 20, style: .continuous)
-                                .strokeBorder(Color.onAir, lineWidth: player.isPlaying ? 4 : 0)
-                        }
+                VStack(alignment: .leading, spacing: 22) {
+                    ArtworkTile(urlString: player.episode?.imageUrl, cornerRadius: 32)
+                        .frame(maxWidth: 290)
+                        .shadow(color: .black.opacity(0.35), radius: 24, y: 14)
                         .scaleEffect(player.isPlaying || reduceMotion ? 1 : 0.88)
                         .animation(reduceMotion ? nil : .spring(response: 0.5, dampingFraction: 0.75),
                                    value: player.isPlaying)
                         // The artwork is the biggest grab target; the rest of the player still scrolls.
                         .gesture(dismissDrag)
-                        .padding(.top)
+                        .frame(maxWidth: .infinity)
+                        .padding(.top, 12)
 
-                    stationDisplay
+                    VStack(alignment: .leading, spacing: 5) {
+                        Text(player.episode?.title ?? "")
+                            .font(.display(.title2))
+                            .lineLimit(3)
+                        Text(player.episode?.author ?? "")
+                            .font(.callout)
+                            .foregroundStyle(.white.opacity(0.78))
+                            .lineLimit(1)
+                    }
+                    .accessibilityElement(children: .combine)
 
-                    VStack(spacing: 4) {
-                        Slider(value: Binding(
-                            get: { isScrubbing ? scrubTime : min(player.currentTime, max(player.duration, 1)) },
-                            set: { scrubTime = $0 }
-                        ), in: 0...max(player.duration, 1), onEditingChanged: { editing in
-                            if editing { scrubTime = player.currentTime }
-                            isScrubbing = editing
-                            if !editing { player.seek(to: scrubTime) }
+                    VStack(spacing: 8) {
+                        TunerDial(value: shownTime, total: player.duration, label: "Playback position",
+                                  describe: Self.spokenTime, onScrub: { time in
+                            isScrubbing = true
+                            scrubTime = time
+                        }, onCommit: { time in
+                            isScrubbing = false
+                            player.seek(to: time)
                         })
-                        .tint(Color.onAir)
                         .disabled(player.duration <= 0)
-                        .accessibilityLabel("Playback position")
-                        .accessibilityValue(timeString(isScrubbing ? scrubTime : player.currentTime))
-                        TunerScale()
                         timeReadout
                     }
 
-                    // One row when it fits; at the largest text sizes, play/pause sits above the rest.
-                    ViewThatFits(in: .horizontal) {
-                        HStack {
-                            previousButton
-                            Spacer(minLength: 0)
-                            rewindButton
-                            Spacer(minLength: 0)
-                            playPauseButton
-                            Spacer(minLength: 0)
-                            forwardButton
-                            Spacer(minLength: 0)
-                            nextButton
-                        }
-                        VStack(spacing: 12) {
-                            playPauseButton
-                            HStack {
-                                previousButton
-                                Spacer(minLength: 0)
-                                rewindButton
-                                Spacer(minLength: 0)
-                                forwardButton
-                                Spacer(minLength: 0)
-                                nextButton
-                            }
-                        }
-                    }
-                    .labelStyle(.iconOnly)
-                    .font(.title2)
-                    .buttonStyle(PlayerButtonStyle())
+                    transportControls
 
-                    speedControl
+                    PillPicker(options: PlayerViewModel.playbackRates, selection: player.playbackRate,
+                               title: Self.rateLabel, accessibilityTitle: { "\(Self.rateLabel($0)) speed" },
+                               onSelect: player.setPlaybackRate)
+                        .accessibilityLabel("Playback speed")
 
-                    if let upNext {
-                        Button { player.next() } label: {
-                            HStack(spacing: 12) {
-                                PodcastArtwork(urlString: upNext.imageUrl)
-                                    .frame(width: 44, height: 44)
-                                    .clipShape(RoundedRectangle(cornerRadius: 8))
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text("UP NEXT").font(.caption2.weight(.heavy)).foregroundStyle(Color.onAir)
-                                    Text(upNext.title).font(.subheadline).lineLimit(1)
-                                }
-                                Spacer(minLength: 0)
-                            }
-                            .padding(10)
-                            .background(Color.gray.opacity(0.2), in: RoundedRectangle(cornerRadius: 12))
-                            .contentShape(Rectangle())
-                        }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel("Up next: \(upNext.title)")
-                        .accessibilityHint("Plays the next episode")
-                    }
+                    if let upNext = player.upNext { upNextButton(upNext) }
                 }
+                .foregroundStyle(.white)
                 .padding(.horizontal, 24)
-                .padding(.bottom, 32)
+                .padding(.bottom, 24)
                 .frame(maxWidth: 440)
                 .frame(maxWidth: .infinity)
             }
+            .scrollBounceBehavior(.basedOnSize)
         }
-        .padding(.top, 8)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(.regularMaterial)
-        .clipShape(RoundedRectangle(cornerRadius: dragOffset > 0 ? 24 : 0, style: .continuous))
+        .artworkTintedBackground(player.episode?.imageUrl, cornerRadius: dragOffset > 0 ? 40 : 0,
+                                 ignoresSafeArea: true)
         .offset(y: dragOffset)
         .onChange(of: player.episode?.streamUrl) { isScrubbing = false }
         .accessibilityAction(.escape, minimize)
+    }
+
+    private var shownTime: Double { isScrubbing ? scrubTime : player.currentTime }
+
+    // One row when it fits; at the largest text sizes, play/pause sits above the rest.
+    private var transportControls: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack {
+                previousButton
+                Spacer(minLength: 0)
+                rewindButton
+                Spacer(minLength: 0)
+                playPauseButton
+                Spacer(minLength: 0)
+                forwardButton
+                Spacer(minLength: 0)
+                nextButton
+            }
+            VStack(spacing: 12) {
+                playPauseButton
+                HStack {
+                    previousButton
+                    Spacer(minLength: 0)
+                    rewindButton
+                    Spacer(minLength: 0)
+                    forwardButton
+                    Spacer(minLength: 0)
+                    nextButton
+                }
+            }
+        }
+        .font(.title2)
+        .buttonStyle(.circle(.plain, diameter: 52))
+    }
+
+    private func upNextButton(_ episode: EpisodeViewModel) -> some View {
+        Button { player.next() } label: {
+            HStack(spacing: 12) {
+                ArtworkTile(urlString: episode.imageUrl, side: 48)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Up next").font(.footnote).foregroundStyle(.white.opacity(0.78))
+                    Text(episode.title).font(.subheadline.weight(.semibold)).lineLimit(1)
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.white.opacity(0.78))
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Up next: \(episode.title)")
+        .accessibilityHint("Plays the next episode")
     }
 
     /// The grab handle and top bar follow the finger; the player minimizes when released far or fast enough.
@@ -179,11 +184,9 @@ struct PlayerDetailsView: View {
         Button { player.togglePlayback() } label: {
             Label(player.isPlaying ? "Pause" : "Play",
                   systemImage: player.isPlaying ? "pause.fill" : "play.fill")
-                .font(.title)
-                .foregroundStyle(.white)
-                .frame(width: 72, height: 72)
-                .background(Color.onAir, in: Circle())
+                .font(.largeTitle)
         }
+        .buttonStyle(.circle(.accent, diameter: 80))
     }
 
     private var forwardButton: some View {
@@ -209,274 +212,134 @@ struct PlayerDetailsView: View {
         }
     }
 
-    /// Dark "radio display" panel with the episode title, the show, and a level meter.
-    private var stationDisplay: some View {
-        HStack(alignment: .center, spacing: 12) {
-            VStack(alignment: .leading, spacing: 4) {
-                Text(player.episode?.author.uppercased() ?? "")
-                    .font(.caption.weight(.bold).monospaced())
-                    .foregroundStyle(Color.onAir)
-                    .lineLimit(1)
-                Text(player.episode?.title ?? "")
-                    .font(.headline)
-                    .foregroundStyle(.white)
-                    .lineLimit(3)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            LevelMeter(isActive: player.isPlaying && !player.isBuffering && !reduceMotion)
-                .frame(width: 36, height: 32)
-                .accessibilityHidden(true)
-        }
-        .padding(14)
-        .background(Color.black.opacity(0.85), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-        .accessibilityElement(children: .combine)
-    }
-
-    private var upNext: EpisodeViewModel? { player.upNext }
-
-    /// Elapsed, total running time, and remaining time, labelled like a radio's display.
-    /// Radio-preset style speed buttons; the selected speed is filled with the accent color.
-    /// Falls back to a label above the buttons, then a 2×2 grid, so large text never widens the player.
-    private var speedControl: some View {
-        ViewThatFits(in: .horizontal) {
-            HStack(spacing: 8) {
-                speedLabel
-                speedButtons
-            }
-            VStack(alignment: .leading, spacing: 6) {
-                speedLabel
-                HStack(spacing: 8) { speedButtons }
-            }
-            VStack(alignment: .leading, spacing: 6) {
-                speedLabel
-                Grid(horizontalSpacing: 8, verticalSpacing: 8) {
-                    let rates = PlayerViewModel.playbackRates
-                    ForEach(Array(stride(from: 0, to: rates.count, by: 2)), id: \.self) { start in
-                        GridRow {
-                            ForEach(rates[start..<min(start + 2, rates.count)], id: \.self) { speedButton($0) }
-                        }
-                    }
-                }
-            }
-        }
-        .accessibilityElement(children: .contain)
-        .accessibilityLabel("Playback speed")
-    }
-
-    private var speedLabel: some View {
-        Text("SPEED")
-            .font(.caption2.weight(.heavy).monospaced())
-            .foregroundStyle(Color.onAir)
-            .fixedSize()
-            .accessibilityHidden(true)
-    }
-
-    @ViewBuilder private var speedButtons: some View {
-        ForEach(PlayerViewModel.playbackRates, id: \.self) { speedButton($0) }
-    }
-
-    private func speedButton(_ rate: Float) -> some View {
-        let isSelected = player.playbackRate == rate
-        return Button { player.setPlaybackRate(rate) } label: {
-            Text(Self.rateLabel(rate))
-                .font(.subheadline.weight(.semibold).monospacedDigit())
-                .lineLimit(1)
-                // ViewThatFits picks a layout from the full label width; the final grid may shrink it slightly.
-                .minimumScaleFactor(0.7)
-                .padding(.horizontal, 6)
-                .foregroundStyle(isSelected ? Color.white : Color.primary)
-                .frame(maxWidth: .infinity, minHeight: 36)
-                .background(isSelected ? Color.onAir : Color.gray.opacity(0.15),
-                            in: RoundedRectangle(cornerRadius: 9, style: .continuous))
-                .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel("\(Self.rateLabel(rate)) speed")
-        .accessibilityAddTraits(isSelected ? .isSelected : [])
-    }
-
     /// "1×", "1.25×", "1.5×", "2×".
     static func rateLabel(_ rate: Float) -> String {
         rate.formatted(.number.precision(.fractionLength(0...2))) + "×"
     }
 
+    /// Elapsed, total and remaining time under the dial.
     private var timeReadout: some View {
-        let elapsed = isScrubbing ? scrubTime : player.currentTime
         let hasDuration = player.duration > 0
-        let elapsedText = timeString(elapsed)
-        let runningText = hasDuration ? timeString(player.duration) : "--:--:--"
-        let remainingText = hasDuration ? "-" + timeString(player.duration - elapsed) : "--:--:--"
-        // Three columns when they fit; stacked rows at large text sizes so the player never widens.
+        let elapsed = Self.timeString(shownTime)
+        let total = hasDuration ? Self.timeString(player.duration) : "--:--"
+        let remaining = hasDuration ? "-" + Self.timeString(player.duration - shownTime) : "--:--"
+        // One row when it fits; labelled rows at large text sizes so the player never widens.
         return ViewThatFits(in: .horizontal) {
-            HStack(alignment: .top) {
-                timeColumn("ELAPSED", value: elapsedText, alignment: .leading)
-                Spacer()
-                timeColumn("RUNNING TIME", value: runningText, alignment: .center)
-                Spacer()
-                timeColumn("REMAINING", value: remainingText, alignment: .trailing)
+            HStack {
+                Text(elapsed)
+                Spacer(minLength: 8)
+                Text(total).foregroundStyle(.white.opacity(0.78))
+                Spacer(minLength: 8)
+                Text(remaining)
             }
-            VStack(alignment: .leading, spacing: 6) {
-                timeRow("ELAPSED", value: elapsedText)
-                timeRow("RUNNING TIME", value: runningText)
-                timeRow("REMAINING", value: remainingText)
+            VStack(spacing: 6) {
+                timeRow("Elapsed", value: elapsed)
+                timeRow("Length", value: total)
+                timeRow("Remaining", value: remaining)
             }
         }
-        .padding(.top, 2)
+        .font(.subheadline.weight(.semibold).monospacedDigit())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Time")
+        .accessibilityValue(hasDuration
+            ? "\(Self.spokenTime(shownTime)) of \(Self.spokenTime(player.duration))" : "Unknown length")
     }
 
     private func timeRow(_ label: String, value: String) -> some View {
         HStack {
-            Text(label)
-                .font(.caption2.weight(.heavy))
-                .foregroundStyle(Color.onAir)
-            Spacer()
+            Text(label).foregroundStyle(.white.opacity(0.78))
+            Spacer(minLength: 8)
             Text(value)
-                .font(.subheadline.monospacedDigit().weight(.semibold))
         }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(label.capitalized)
-        .accessibilityValue(value == "--:--:--" ? "Unknown" : value)
+        .lineLimit(1)
+        .minimumScaleFactor(0.6)
     }
 
-    private func timeColumn(_ label: String, value: String, alignment: HorizontalAlignment) -> some View {
-        VStack(alignment: alignment, spacing: 2) {
-            Text(label)
-                .font(.caption2.weight(.heavy))
-                .foregroundStyle(Color.onAir)
-            Text(value)
-                .font(.subheadline.monospacedDigit().weight(.semibold))
-                .foregroundStyle(.primary)
-        }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel(label.capitalized)
-        .accessibilityValue(value == "--:--:--" ? "Unknown" : value)
-    }
-
-    private func timeString(_ seconds: Double) -> String {
+    /// "24:06", or "1:02:09" from an hour up.
+    static func timeString(_ seconds: Double) -> String {
         let total = Int(PlayerViewModel.validTime(seconds))
-        return String(format: "%02d:%02d:%02d", total / 3600, total / 60 % 60, total % 60)
+        let hours = total / 3600, minutes = total / 60 % 60, seconds = total % 60
+        return hours > 0 ? String(format: "%d:%02d:%02d", hours, minutes, seconds)
+            : String(format: "%d:%02d", minutes, seconds)
+    }
+
+    private static func spokenTime(_ seconds: Double) -> String {
+        Duration.seconds(Int(PlayerViewModel.validTime(seconds)))
+            .formatted(.units(allowed: [.hours, .minutes, .seconds], width: .wide))
     }
 }
 
+/// Top bar buttons, as a light wash over the artwork's color.
+private struct PlayerCircleStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .labelStyle(.iconOnly)
+            .foregroundStyle(.white)
+            .frame(width: 44, height: 44)
+            .background(.white.opacity(0.13), in: Circle())
+            .contentShape(Circle())
+            .opacity(configuration.isPressed ? 0.5 : 1)
+    }
+}
+
+/// The floating bar above the tabs while an episode is loaded. Tap or swipe up to open the player;
+/// touch and hold for more controls.
 struct MiniPlayerView: View {
     @Environment(PlayerViewModel.self) private var player
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let expand: () -> Void
 
     var body: some View {
-        HStack(spacing: 4) {
+        HStack(spacing: 12) {
             Button(action: expand) {
-                HStack(spacing: 10) {
-                    PodcastArtwork(urlString: player.episode?.imageUrl)
-                        .frame(width: 48, height: 48)
-                        .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-                        .overlay {
-                            RoundedRectangle(cornerRadius: 8, style: .continuous)
-                                .strokeBorder(Color.onAir, lineWidth: player.isPlaying ? 2 : 0)
-                        }
+                HStack(spacing: 12) {
+                    ArtworkTile(urlString: player.episode?.imageUrl, side: 46, cornerRadius: 14)
                     VStack(alignment: .leading, spacing: 2) {
-                        HStack(spacing: 4) {
-                            Circle().fill(statusColor).frame(width: 6, height: 6)
-                            Text(statusLine)
-                                .font(.caption2.weight(.heavy).monospaced())
-                                .foregroundStyle(statusColor)
-                                .lineLimit(1)
-                        }
                         Text(player.episode?.title ?? "")
                             .font(.subheadline.weight(.semibold))
-                            .lineLimit(1)
+                        if !detail.isEmpty {
+                            Text(detail)
+                                .font(.footnote)
+                                .foregroundStyle(Color.inkSecondary)
+                        }
                     }
+                    .lineLimit(1)
                     Spacer(minLength: 0)
-                    LevelMeter(isActive: player.isPlaying && !player.isBuffering && !reduceMotion)
-                        .frame(width: 22, height: 20)
-                        .accessibilityHidden(true)
+                    LevelMeter(isActive: player.isPlaying && !player.isBuffering)
                 }
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Expand player: \(player.episode?.title ?? "")")
-            .accessibilityValue(statusText)
+            .accessibilityValue(status)
+            .accessibilityAction(named: "Forward 15 Seconds") { player.skip(by: 15) }
+            .accessibilityAction(named: "Close Player") { player.close() }
+
             Button { player.togglePlayback() } label: {
-                Label(player.isPlaying ? "Pause" : "Play",
-                      systemImage: player.isPlaying ? "pause.fill" : "play.fill")
-                    .foregroundStyle(.white)
-                    .frame(width: 40, height: 40)
-                    .background(Color.onAir, in: Circle())
+                Label(player.isPlaying ? "Pause" : "Play", systemImage: player.isPlaying ? "pause.fill" : "play.fill")
             }
-            Button { player.skip(by: 15) } label: {
-                Label("Forward 15 seconds", systemImage: "goforward.15")
-            }
-            Button { player.close() } label: {
-                Label("Close player", systemImage: "xmark")
-            }
-            .foregroundStyle(.secondary)
+            .buttonStyle(.circle(.accent))
         }
-        .labelStyle(.iconOnly)
-        .buttonStyle(PlayerButtonStyle())
         .padding(8)
-        .background(.regularMaterial)
-        .overlay(alignment: .top) { tunerLine }
+        // Bar chrome stops growing before it would crowd out the screen.
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+        .floatingBar(cornerRadius: Radius.card)
+        .contextMenu {
+            Button("Forward 15 Seconds", systemImage: "goforward.15") { player.skip(by: 15) }
+            Button("Back 15 Seconds", systemImage: "gobackward.15") { player.skip(by: -15) }
+            Button("Close Player", systemImage: "xmark", role: .destructive) { player.close() }
+        }
         .simultaneousGesture(DragGesture().onEnded { value in
             if value.translation.height < -50 { expand() }
         })
     }
 
-    /// Red "needle" across the top edge showing how far into the episode playback is.
-    private var tunerLine: some View {
-        GeometryReader { proxy in
-            ZStack(alignment: .leading) {
-                Rectangle().fill(Color.secondary.opacity(0.2))
-                Rectangle().fill(Color.onAir)
-                    .frame(width: proxy.size.width * fraction)
-            }
-        }
-        .frame(height: 2)
-        .accessibilityHidden(true)
+    private var status: String {
+        if player.isBuffering { return "Tuning in…" }
+        return player.isPlaying ? "On air" : "Paused"
     }
 
-    private var fraction: CGFloat {
-        guard player.duration > 0 else { return 0 }
-        return CGFloat(min(max(player.currentTime / player.duration, 0), 1))
-    }
-
-    private var statusText: String {
-        if player.isBuffering { return "TUNING IN…" }
-        return player.isPlaying ? "ON AIR" : "PAUSED"
-    }
-
-    /// Status plus the show name, e.g. "ON AIR · THE DAILY".
-    private var statusLine: String {
-        guard let author = player.episode?.author, !author.isEmpty else { return statusText }
-        return "\(statusText) · \(author.uppercased())"
-    }
-
-    private var statusColor: Color {
-        if player.isBuffering { return .secondary }
-        return player.isPlaying ? Color.onAir : .secondary
-    }
-}
-
-/// Tick marks under the scrubber, like the frequency scale on a radio dial.
-private struct TunerScale: View {
-    var body: some View {
-        HStack(alignment: .top, spacing: 0) {
-            ForEach(0..<41, id: \.self) { tick in
-                Rectangle()
-                    .fill(Color.secondary.opacity(tick % 10 == 0 ? 0.8 : 0.4))
-                    .frame(width: 1, height: tick % 10 == 0 ? 8 : tick % 5 == 0 ? 6 : 3)
-                if tick < 40 { Spacer(minLength: 0) }
-            }
-        }
-        .padding(.horizontal, 2)
-        .accessibilityHidden(true)
-    }
-}
-
-private struct PlayerButtonStyle: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .frame(minWidth: 44, minHeight: 44)
-            .contentShape(Rectangle())
-            .opacity(configuration.isPressed ? 0.5 : 1)
+    /// The show, or what the player is doing when it isn't simply playing.
+    private var detail: String {
+        player.isPlaying && !player.isBuffering ? player.episode?.author ?? "" : status
     }
 }
