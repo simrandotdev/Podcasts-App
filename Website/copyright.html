@@ -1,104 +1,108 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="color-scheme" content="light dark">
-    <meta name="description" content="Copyright, trademarks and third-party notices for On Air.">
-    <title>Copyright Notice - On Air</title>
-    <link rel="icon" type="image/png" href="images/app-icon.png">
-    <link rel="apple-touch-icon" href="images/app-icon.png">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Copyright - On Air</title>
+  <meta name="description" content="Copyright, open-source credits and infringement reports for On Air.">
+  <meta property="og:title" content="Copyright - On Air">
+  <meta property="og:description" content="Copyright, open-source credits and infringement reports for On Air.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#f5f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#080a14" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="images/app-icon.png">
+  <link rel="apple-touch-icon" href="images/app-icon.png">
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="site.js" defer></script>
 </head>
 <body>
-
-<nav>
-    <div class="nav-inner">
-        <a href="index.html" class="logo">
-            <div class="logo-icon"><img src="images/app-icon.png" alt=""></div>
-            On Air
-        </a>
-        <div class="nav-center">
-            <a href="index.html#features">Features</a>
-            <a href="privacy.html">Privacy</a>
-            <a href="eula.html">EULA</a>
-            <a href="copyright.html">Copyright</a>
-        </div>
-        <span class="nav-btn">
-            <svg viewBox="0 0 24 24"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 21.99 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 21.99C7.79 22.03 6.8 20.68 5.96 19.47C4.25 16.99 2.97 12.5 4.7 9.56C5.55 8.1 7.13 7.17 8.82 7.15C10.09 7.13 11.29 8.02 12.07 8.02C12.85 8.02 14.29 6.96 15.82 7.11C16.46 7.14 18.25 7.37 19.4 9.02C19.3 9.08 17.13 10.35 17.16 12.96C17.19 16.08 19.89 17.13 19.92 17.14C19.89 17.21 19.46 18.67 18.71 19.5ZM13.05 5.17C13.71 4.38 14.16 3.29 14.04 2.18C13.08 2.22 11.92 2.82 11.24 3.6C10.63 4.3 10.09 5.42 10.23 6.48C11.3 6.56 12.39 5.96 13.05 5.17Z"/></svg>
-            Coming Soon
-        </span>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="lockup wide" href="index.html"><img src="images/app-icon.png" width="180" height="180" alt="">On Air</a>
+      <nav aria-label="Main">
+        <a href="index.html#tour">Tour</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
     </div>
-</nav>
+  </header>
 
-<div class="content">
-<header class="content-head">
-    <span class="eyebrow">Legal · Copyright</span>
-    <h1>Copyright Notice</h1>
-    <p class="last-updated">Effective: October 1, 2026</p>
-</header>
+  <main id="main">
+    <div class="read wrap">
+      <header class="read-head">
+        <h1>Copyright</h1>
+        <p>Last updated December 24, 2026. Who owns what in On Air, and how to report a problem.</p>
+      </header>
+      <nav class="contents" aria-labelledby="contents-title">
+        <h2 id="contents-title">On this page</h2>
+        <ol>
+          <li><a href="#on-air">On Air</a></li>
+          <li><a href="#podcasts">Podcasts</a></li>
+          <li><a href="#podcast-directory">Podcast directory</a></li>
+          <li><a href="#open-source">Open source</a></li>
+          <li><a href="#trademarks">Trademarks</a></li>
+          <li><a href="#reporting-infringement">Reporting infringement</a></li>
+        </ol>
+      </nav>
+      <article class="prose">
 
-    <h2>Copyright</h2>
-    <p>Copyright &copy; 2026 Byte Sized Software. All rights reserved.</p>
-
-    <p>The On Air application, including but not limited to its source code, design, graphics, user interface, icons, and documentation, is the intellectual property of Byte Sized Software and is protected by copyright laws and international treaties.</p>
-
-    <h2>Trademarks</h2>
-    <p>"On Air" and the On Air logo are trademarks of Byte Sized Software. All other trademarks, service marks, and trade names referenced in the App are the property of their respective owners.</p>
-
-    <h2>Permitted Use</h2>
-    <p>You may use the App in accordance with the End User License Agreement (EULA). No part of the App may be reproduced, distributed, or transmitted in any form without the prior written permission of Byte Sized Software, except as permitted by the EULA or applicable law.</p>
-
-    <h2>Podcast Content</h2>
-    <p>Podcasts available through On Air — including their titles, episodes, audio, artwork, and descriptions — are owned by their respective creators and publishers. Byte Sized Software does not claim any ownership of podcast content. Podcast discovery is powered by Apple's iTunes Search API.</p>
-
-    <h2>Third-Party Technologies</h2>
-    <p>On Air is built using the following Apple technologies and frameworks:</p>
-    <ul>
-        <li><strong>SwiftUI</strong> — Apple's declarative UI framework</li>
-        <li><strong>AVFoundation</strong> — Apple's audio and media playback framework</li>
-        <li><strong>MediaPlayer</strong> — Now Playing and remote control integration</li>
-        <li><strong>SF Symbols</strong> — Apple's iconography library, used under Apple's license terms</li>
-    </ul>
-    <p>Apple, SwiftUI, AVFoundation, SF Symbols, iTunes, Apple Podcasts, iPhone, iPad, and App Store are trademarks of Apple Inc., registered in the U.S. and other countries.</p>
-
-    <h2>Open Source</h2>
-    <p>On Air uses the following open-source libraries, each under the MIT License:</p>
-    <ul>
-        <li><strong>GRDB.swift</strong> — SQLite toolkit, Copyright &copy; 2015&ndash;2024 Gwendal Roué</li>
-        <li><strong>FeedKit</strong> — RSS, Atom and JSON feed parser, Copyright &copy; 2016&ndash;2018 Nuno Manuel Dias</li>
-        <li><strong>Resolver</strong> — Dependency injection, Copyright &copy; 2018 Michael Long</li>
-    </ul>
-    <p>The MIT License permits use, copying, modification, and distribution of these libraries, provided the copyright notice and permission notice are included. THESE LIBRARIES ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.</p>
-
-    <h2>Content Ownership</h2>
-    <p>Your presets, listening history, and playback positions remain your property. Byte Sized Software does not claim any ownership rights over your data.</p>
-
-    <h2>DMCA / Copyright Infringement</h2>
-    <p>On Air does not host podcast content; episodes are streamed from their publishers' servers. If you believe that any content associated with On Air infringes upon your copyright, please contact us with the following information:</p>
-    <ul>
-        <li>A description of the copyrighted work you claim has been infringed</li>
-        <li>A description of where the alleged infringing material is located</li>
-        <li>Your contact information (name, address, phone number, email)</li>
-        <li>A statement that you have a good faith belief that the use is not authorized</li>
-        <li>A statement, under penalty of perjury, that the information in your notice is accurate</li>
-    </ul>
-
-    <h2>Contact</h2>
-    <p>For copyright inquiries, please contact:</p>
-    <p>Email: support@bytesizedsoftware.ca</p>
-</div>
-
-<footer>
-    <div class="footer-inner">
-        <span class="footer-copy">&copy; 2026 Byte Sized Software. All rights reserved.</span>
-        <div class="footer-links">
-            <a href="privacy.html">Privacy Policy</a>
-            <a href="eula.html">EULA</a>
-            <a href="copyright.html">Copyright</a>
-        </div>
+        <section id="on-air">
+          <h2>On Air</h2>
+          <p>© 2026 Byte Sized Software. All rights reserved. The On Air app and website, including their code, design, graphics and logo, belong to Byte Sized Software. You may use the app under the <a href="eula.html">License agreement</a>.</p>
+        </section>
+        <section id="podcasts">
+          <h2>Podcasts</h2>
+          <p>Podcast titles, episodes, artwork and descriptions belong to their creators and publishers. We claim no rights in them. The shows pictured on this website are made up.</p>
+        </section>
+        <section id="podcast-directory">
+          <h2>Podcast directory</h2>
+          <p>Search results and trending podcasts come from <a href="https://podcastindex.org">Podcast Index</a>.</p>
+        </section>
+        <section id="open-source">
+          <h2>Open source</h2>
+          <p>The app includes these libraries, each under the MIT License:</p>
+          <ul>
+            <li><a href="https://github.com/nmdias/FeedKit">FeedKit</a>, © 2016–2018 Nuno Manuel Dias</li>
+            <li><a href="https://github.com/hmlongco/Resolver">Resolver</a>, © 2018 Michael Long</li>
+          </ul>
+          <p>This website uses the <a href="https://github.com/Omnibus-Type/Archivo">Archivo</a> typeface under the <a href="fonts/archivo-LICENSE.txt">SIL Open Font License</a>.</p>
+          <p>The MIT License:</p>
+          <p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:</p>
+          <p>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.</p>
+          <p>THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p>
+        </section>
+        <section id="trademarks">
+          <h2>Trademarks</h2>
+          <p>Apple, iPhone, iPad and App Store are trademarks of Apple Inc. Other names belong to their owners.</p>
+        </section>
+        <section id="reporting-infringement">
+          <h2>Reporting infringement</h2>
+          <p>On Air doesn’t host podcasts. The quickest way to have an episode taken down is to contact its publisher or hosting company. If something in the app itself infringes your copyright, email <a href="mailto:support@bytesizedsoftware.ca">support@bytesizedsoftware.ca</a> with:</p>
+          <ul>
+            <li>the work you own, and where it appears in the app</li>
+            <li>your name and how to reach you</li>
+            <li>a statement that you believe in good faith that the use isn’t authorized</li>
+            <li>a statement that your report is accurate, and that you own the work or act for its owner</li>
+          </ul>
+        </section>
+      </article>
     </div>
-</footer>
+  </main>
 
+  <footer class="site-foot">
+    <div class="wrap">
+      <nav aria-label="Legal and support">
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="terms.html">Terms and conditions</a>
+        <a href="eula.html">License agreement</a>
+        <a href="copyright.html">Copyright</a>
+      </nav>
+      <small>© 2026 Byte Sized Software. Made in Canada. Apple, iPhone, iPad and App Store are trademarks of Apple Inc.</small>
+    </div>
+  </footer>
 </body>
 </html>

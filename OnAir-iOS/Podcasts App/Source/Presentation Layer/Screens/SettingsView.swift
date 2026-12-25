@@ -26,15 +26,16 @@ struct SettingsView: View {
     var body: some View {
         @Bindable var downloads = downloads
         List {
+            Group {
             Section {
                 ListeningHeatmapView(heatmap: viewModel.heatmap)
                     .padding(.vertical, 8)
             } header: {
-                sectionHeader("Listening Activity")
+                SectionHeader("Listening Activity")
             }
 
             Section {
-                storageRow("Downloaded Episodes", bytes: downloads.totalBytes, systemImage: "arrow.down.circle")
+                storageRow("Downloaded Episodes", bytes: downloads.totalBytes, systemImage: "arrow.down.to.line")
                 Button(role: .destructive) { isConfirmingDeleteDownloads = true } label: {
                     Label("Delete All Downloaded Episodes", systemImage: "trash")
                 }
@@ -46,7 +47,7 @@ struct SettingsView: View {
                 }
                 .disabled(viewModel.cacheBytes == 0)
             } header: {
-                sectionHeader("Storage")
+                SectionHeader("Storage")
             } footer: {
                 Text("Clearing the cache removes saved artwork and other downloaded data, not your episodes. Artwork downloads again as you browse.")
             }
@@ -57,7 +58,7 @@ struct SettingsView: View {
                 }
                 .tint(Color.onAir)
             } header: {
-                sectionHeader("Downloads")
+                SectionHeader("Downloads")
             }
 
             Section {
@@ -86,13 +87,13 @@ struct SettingsView: View {
                         } else if let lastRefresh = newEpisodes.lastRefresh {
                             Text(lastRefresh, format: .relative(presentation: .named))
                                 .font(.subheadline)
-                                .foregroundStyle(.secondary)
+                                .foregroundStyle(Color.inkSecondary)
                         }
                     }
                 }
                 .disabled(newEpisodes.isRefreshing)
             } header: {
-                sectionHeader("New Episodes")
+                SectionHeader("New Episodes")
             } footer: {
                 Text(notificationsDenied
                      ? "Notifications are turned off for On Air in iOS Settings."
@@ -103,7 +104,7 @@ struct SettingsView: View {
                 HStack {
                     Text("Version")
                     Spacer()
-                    Text(viewModel.appVersion).foregroundStyle(.secondary)
+                    Text(viewModel.appVersion).foregroundStyle(Color.inkSecondary)
                 }
                 .accessibilityElement(children: .combine)
                 Button {
@@ -113,19 +114,22 @@ struct SettingsView: View {
                 }
                 .accessibilityHint("Shows the tour from your first launch")
             } header: {
-                sectionHeader("About")
+                SectionHeader("About")
             }
 
             #if DEBUG
             Section {
                 Toggle("Is User subscriber", isOn: $settingsViewModel.isUserSubscriber)
             } header: {
-                sectionHeader("Debug")
+                SectionHeader("Debug")
             }
             #endif
+            }
+            .listRowBackground(Color.surface)
         }
         .listStyle(.insetGrouped)
-        .navigationTitle("Settings ⚙️")
+        .canvasBackground()
+        .navigationTitle("Settings")
         .task { viewModel.refreshCacheSize() }
         .confirmationDialog("Delete all downloaded episodes?", isPresented: $isConfirmingDeleteDownloads,
                             titleVisibility: .visible) {
@@ -148,15 +152,9 @@ struct SettingsView: View {
             Spacer()
             Text(Self.formattedSize(bytes))
                 .monospacedDigit()
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.inkSecondary)
         }
         .accessibilityElement(children: .combine)
-    }
-
-    private func sectionHeader(_ title: String) -> some View {
-        Text(title.uppercased())
-            .font(.caption.weight(.heavy).monospaced())
-            .foregroundStyle(Color.onAir)
     }
 
     static func formattedSize(_ bytes: Int64) -> String {
@@ -173,7 +171,7 @@ private struct ListeningHeatmapView: View {
     private let gap: CGFloat = 3
 
     private static let endID = "heatmap-end"
-    private static let levelColors: [Color] = [Color(.systemGray5), Color("Heat1"), Color("Heat2"), Color("Heat3"), Color("Heat4")]
+    private static let levelColors: [Color] = [Color.surfaceRaised, Color("Heat1"), Color("Heat2"), Color("Heat3"), Color("Heat4")]
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -200,7 +198,7 @@ private struct ListeningHeatmapView: View {
             HStack {
                 Text(selectionText)
                     .font(.caption.monospacedDigit())
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.inkSecondary)
                     .accessibilityHidden(true)
                 Spacer(minLength: 8)
                 legend
@@ -209,9 +207,16 @@ private struct ListeningHeatmapView: View {
     }
 
     private var summary: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text("\(Int(heatmap.totalSeconds / 60).formatted()) minutes in the last year")
-                .font(.subheadline.weight(.semibold))
+        VStack(alignment: .leading, spacing: 16) {
+            VStack(alignment: .leading, spacing: 0) {
+                Text(Int(heatmap.totalSeconds / 60).formatted())
+                    .font(.display(.largeTitle))
+                    .monospacedDigit()
+                Text("minutes in the last year")
+                    .font(.callout)
+                    .foregroundStyle(Color.inkSecondary)
+            }
+            .accessibilityElement(children: .combine)
             // Three short stats side by side; stacked at large text sizes instead of wrapping mid-phrase.
             ViewThatFits(in: .horizontal) {
                 HStack(spacing: 20) { summaryStats }
@@ -229,10 +234,11 @@ private struct ListeningHeatmapView: View {
     private func miniStat(_ value: String, _ label: String) -> some View {
         VStack(alignment: .leading, spacing: 1) {
             Text(value)
-                .font(.subheadline.weight(.bold).monospacedDigit())
+                .font(.display(.headline))
+                .monospacedDigit()
             Text(label)
                 .font(.caption)
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.inkSecondary)
         }
         .fixedSize()
         .accessibilityElement(children: .ignore)
@@ -245,12 +251,12 @@ private struct ListeningHeatmapView: View {
             ForEach(0..<7, id: \.self) { row in
                 if let day = week[row] {
                     let isSelected = selected.map { heatmap.calendar.isDate($0.date, inSameDayAs: day.date) } ?? false
-                    RoundedRectangle(cornerRadius: 2.5, style: .continuous)
+                    RoundedRectangle(cornerRadius: 4, style: .continuous)
                         .fill(Self.levelColors[day.level])
                         .frame(width: cell, height: cell)
                         .overlay {
                             if isSelected {
-                                RoundedRectangle(cornerRadius: 2.5, style: .continuous)
+                                RoundedRectangle(cornerRadius: 4, style: .continuous)
                                     .strokeBorder(Color.primary, lineWidth: 1.5)
                             }
                         }
@@ -273,7 +279,7 @@ private struct ListeningHeatmapView: View {
             ForEach(Array(monthLabelTexts.enumerated()), id: \.offset) { _, text in
                 Text(text ?? "")
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.inkSecondary)
                     .fixedSize()
                     .frame(width: cell, alignment: .leading)
             }
@@ -305,7 +311,7 @@ private struct ListeningHeatmapView: View {
             ForEach(0..<7, id: \.self) { row in
                 Text(row % 2 == 1 ? symbols[(first + row) % 7] : "")
                     .font(.caption2)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.inkSecondary)
                     .lineLimit(1)
                     .frame(height: cell)
             }
@@ -316,13 +322,13 @@ private struct ListeningHeatmapView: View {
 
     private var legend: some View {
         HStack(spacing: 3) {
-            Text("Less").font(.caption2).foregroundStyle(.secondary)
+            Text("Less").font(.caption2).foregroundStyle(Color.inkSecondary)
             ForEach(0..<5, id: \.self) { level in
                 RoundedRectangle(cornerRadius: 2, style: .continuous)
                     .fill(Self.levelColors[level])
                     .frame(width: 10, height: 10)
             }
-            Text("More").font(.caption2).foregroundStyle(.secondary)
+            Text("More").font(.caption2).foregroundStyle(Color.inkSecondary)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Shading: none, under 15 minutes, 15 to 29, 30 to 59, and an hour or more")

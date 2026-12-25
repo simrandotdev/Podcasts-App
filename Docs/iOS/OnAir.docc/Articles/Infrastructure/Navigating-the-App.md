@@ -10,15 +10,15 @@ Present the same five sections as tabs on iPhone and as a sidebar on iPad, with 
 
 | Section | Screen | Symbol |
 | --- | --- | --- |
-| Home | `PodcastsScreen` | `magnifyingglass` |
-| Favorites | `FavoritesScreen` | `heart.fill` |
-| Recently Played | `RecentlyPlayedEpisodesScreen` | `music.mic` |
-| Downloads | `DownloadsScreen` | `arrow.down.circle` |
+| Home | `PodcastsScreen` | `house` |
+| Favorites | `FavoritesScreen` | `heart` |
+| Recently Played | `RecentlyPlayedEpisodesScreen` | `clock` |
+| Downloads | `DownloadsScreen` | `arrow.down.to.line` |
 | Settings | `SettingsView` | `gearshape` |
 
 ### Use Tabs in Compact Width
 
-In compact width, `AppTabView` shows a `TabView` with one tab per section. Each tab has its own `NavigationStack`, so each keeps its own navigation path when the user switches tabs. The mini player sits in each tab's bottom safe-area inset, above the tab bar.
+In compact width, `AppTabView` shows a `TabView` with one tab per section. Each tab has its own `NavigationStack`, so each keeps its own navigation path when the user switches tabs. The system tab bar is hidden. In its place, each tab's bottom safe-area inset holds a dock: the mini player above a `FloatingTabBar`, with content scrolling behind them. Tapping the current tab again returns it to its first screen. The dock stays behind the keyboard, as the system tab bar does.
 
 ### Use a Sidebar in Regular Width
 
@@ -48,9 +48,10 @@ On the first launch after the app is installed, the welcome tour follows the spl
 
 ### Apply the Station Style
 
-- `PodcastsApp` sets the rounded system font for the whole app.
-- The app's orange is `Color.onAir`, the `AccentColor` asset. iOS 18 doesn't reliably apply the asset catalog's accent color, which leaves `Color.accentColor` the system blue, so views use `Color.onAir` instead, and `PodcastsApp` sets it as the root `.tint` for buttons, toggles, and the tab bar.
-- Screen titles carry an emoji, such as "On Air 📻" and "Favorites ❤️".
+- The app's look comes from the design system in `Presentation Layer/UI/DesignSystem/`. Its components, such as `TunerDial`, `StationTile`, `EpisodeRow`, `PillPicker`, and the button styles, take plain values and closures, never view models, so any screen can use them. `DesignSystemGallery` previews most of them together, in light, dark, and large text.
+- `OnAirTheme.swift` defines the colors (`Color.canvas`, `.surface`, `.surfaceRaised`, `.hairline`, and `.inkSecondary`), each with a light and a dark value, and `Font.display(_:weight:)`, the wide, heavy system font for titles and numbers. Body text uses the standard system font. `OnAirAppearance` gives navigation bar titles the display font.
+- The player and the Resume card take their background color from the artwork, through `ArtworkTint`.
+- The app's orange is `Color.onAir`, the `AccentColor` asset. iOS 18 doesn't reliably apply the asset catalog's accent color, which leaves `Color.accentColor` the system blue, so views use `Color.onAir` instead, and `PodcastsApp` sets it as the root `.tint` for buttons and toggles.
 - `OnAirBadge` and `NewBadge` mark playing podcasts and new episodes wherever podcasts appear.
 - Layouts use `ViewThatFits` to stack controls vertically at large text sizes instead of truncating them, and level meters stand still when Reduce Motion is on.
 

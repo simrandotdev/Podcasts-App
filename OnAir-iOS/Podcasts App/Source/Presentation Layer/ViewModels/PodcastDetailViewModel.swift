@@ -36,6 +36,13 @@ final class PodcastDetailViewModel {
     /// The episode "Tune In" plays.
     var latestEpisode: EpisodeViewModel? { episodes.first }
 
+    /// For example, "142 episodes". Empty until a count is known: podcast listings don't always include one, and
+    /// a feed may list only its recent episodes, so this is the larger of the two.
+    var episodeCount: String {
+        let count = max(podcast.totalEpisodes, episodes.count)
+        return count == 0 ? "" : count == 1 ? "1 episode" : "\(count) episodes"
+    }
+
     func load() async {
         isLoading = true
         errorMessage = nil

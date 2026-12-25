@@ -58,4 +58,24 @@ final class HistoryViewModelTests: XCTestCase {
         XCTAssertEqual(downloads.unidentifiedCount, 0)
         XCTAssertEqual(downloads.library.map(\.episode.title), ["Episode downloaded"])
     }
+
+    func test_sections_groupEpisodesByWhenTheyWerePlayed() throws {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try XCTUnwrap(TimeZone(identifier: "America/New_York"))
+        // Just after midnight, so hours alone would put "yesterday" in the wrong section.
+        let now = try XCTUnwrap(calendar.date(from: DateComponents(year: 2026, month: 12, day: 24, minute: 30)))
+        func played(_ id: String, hoursAgo: Double?) -> EpisodeViewModel {
+            var episode = makeEpisode(id)
+            episode.lastPlayedAt = hoursAgo.map { now.addingTimeInterval(-$0 * 3600) }
+            return EpisodeViewModel(episode: episode)
+        }
+
+        let sections = HistoryViewModel.sections([
+            played("now", hoursAgo: 0), played("an hour ago", hoursAgo: 1), played("last week", hoursAgo: 24 * 7),
+            played("undated", hoursAgo: nil),
+        ], now: now, calendar: calendar)
+
+        XCTAssertEqual(sections.map(\.title), ["Today", "Yesterday", "Earlier"])
+        XCTAssertEqual(sections.last?.episodes.map(\.title), ["Episode last week", "Episode undated"])
+    }
 }

@@ -71,6 +71,11 @@ final class PlayerViewModel {
         playback.progress(for: episode.streamUrl)
     }
 
+    /// "Finished", "42% played", or nil if the episode's length has never been loaded.
+    func progressText(for episode: EpisodeViewModel) -> String? {
+        progress(for: episode).map { $0 >= 0.99 ? "Finished" : "\(Int($0 * 100))% played" }
+    }
+
     func isOnAir(_ episode: EpisodeViewModel) -> Bool {
         playback.isPlaying && playback.episode?.streamUrl == episode.streamUrl
     }

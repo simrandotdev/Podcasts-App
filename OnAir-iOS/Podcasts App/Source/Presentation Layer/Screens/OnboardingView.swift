@@ -3,19 +3,19 @@ import SwiftUI
 /// One page of the welcome tour.
 struct OnboardingPage: Identifiable {
     let id: Int
-    /// An SF Symbol, or nil to show the app icon.
-    let symbol: String?
+    /// An SF Symbol.
+    let symbol: String
     let title: String
     let message: String
 
     static let all: [OnboardingPage] = [
-        OnboardingPage(id: 0, symbol: nil, title: "Welcome to On Air",
+        OnboardingPage(id: 0, symbol: "mic.fill", title: "Welcome to On Air",
                        message: "Podcasts that work like your favorite radio. Find a show, tune in, and listen."),
         OnboardingPage(id: 1, symbol: "dot.radiowaves.left.and.right", title: "Find Your Stations",
                        message: "Browse the podcasts trending right now, or search for any show by name."),
         OnboardingPage(id: 2, symbol: "star.fill", title: "Save Presets",
                        message: "Save the shows you love as presets. Each one gets a number, like the buttons on a car radio."),
-        OnboardingPage(id: 3, symbol: "arrow.down.circle.fill", title: "Listen Anywhere",
+        OnboardingPage(id: 3, symbol: "arrow.down.to.line", title: "Listen Anywhere",
                        message: "Download episodes to play offline. Every episode picks up where you left off, at up to 2× speed."),
         OnboardingPage(id: 4, symbol: "bell.badge.fill", title: "Never Miss an Episode",
                        message: "New episodes from your presets appear in Fresh on Air. Turn on alerts to hear about them first."),
@@ -47,126 +47,156 @@ struct OnboardingView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            HStack {
-                Spacer()
-                if !isLastPage {
-                    Button("Skip") { onboarding.finish() }
-                        .foregroundStyle(.white.opacity(0.75))
-                        .accessibilityHint("Closes the welcome tour")
-                }
-            }
-            .frame(minHeight: 44)
-            .padding(.horizontal, 20)
-
             TabView(selection: $selection) {
                 ForEach(pages) { page in
                     pageView(page)
                         .tag(page.id)
                 }
             }
-            .tabViewStyle(.page(indexDisplayMode: .always))
+            .tabViewStyle(.page(indexDisplayMode: .never))
+            .ignoresSafeArea(edges: .top)
 
             footer
         }
-        // Keeps lines a readable length on iPad.
-        .frame(maxWidth: 560)
-        .frame(maxWidth: .infinity)
-        .background { background }
+        .overlay(alignment: .topTrailing) {
+            if !isLastPage {
+                Button("Skip") { onboarding.finish() }
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 18)
+                    .frame(minHeight: 44)
+                    .background(Self.midnight, in: Capsule())
+                    .padding(.horizontal, 20)
+                    .accessibilityHint("Closes the welcome tour")
+            }
+        }
+        .background {
+            VStack(spacing: 0) {
+                Self.midnight
+                Self.panel
+            }
+            .ignoresSafeArea()
+        }
         .tint(Color.onAir)
         .preferredColorScheme(.dark)
+        .environment(\.colorScheme, .dark)
         .animation(reduceMotion ? nil : .smooth, value: selection)
         .animation(reduceMotion ? nil : .smooth, value: alerts)
     }
 
+    /// The app icon's navy, behind the artwork.
+    private static let midnight = Color(uiColor: UIColor(hex: 0x0A1140))
+    /// A lighter navy, behind the words.
+    private static let panel = Color(uiColor: UIColor(hex: 0x161E5C))
+
     // MARK: - Pages
 
     private func pageView(_ page: OnboardingPage) -> some View {
-        // A page is at least as tall as the screen, so short pages stay centered and long ones scroll.
+        // The artwork takes whatever height the words leave. When large text needs more room, the page scrolls.
         GeometryReader { proxy in
             ScrollView {
-                pageContent(page, height: proxy.size.height)
-                    .frame(minHeight: proxy.size.height)
+                VStack(spacing: 0) {
+                    artwork(for: page)
+                        .frame(minHeight: dynamicTypeSize.isAccessibilitySize ? 220 : 280, maxHeight: .infinity)
+                    words(for: page)
+                }
+                .frame(minHeight: proxy.size.height)
             }
             .scrollBounceBehavior(.basedOnSize)
+            .topScrollEdgeEffectHidden(true)
+            .ignoresSafeArea(edges: .top)
         }
+        .ignoresSafeArea(edges: .top)
     }
 
-    private func pageContent(_ page: OnboardingPage, height: CGFloat) -> some View {
-        VStack(spacing: 28) {
-            artwork(for: page, pageHeight: height)
-            VStack(spacing: 12) {
-                Text(page.title)
-                    .font(.largeTitle.bold())
-                    .accessibilityAddTraits(.isHeader)
-                Text(page.message)
-                    .font(.title3)
-                    .foregroundStyle(.white.opacity(0.75))
-            }
-            .multilineTextAlignment(.center)
-            .foregroundStyle(.white)
-            // Wrap onto as many lines as needed rather than truncating.
-            .fixedSize(horizontal: false, vertical: true)
+    private func words(for page: OnboardingPage) -> some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text(page.title)
+                .font(.display(.largeTitle))
+                .accessibilityAddTraits(.isHeader)
+            Text(page.message)
+                .font(.body)
+                .foregroundStyle(.white.opacity(0.8))
         }
-        .padding(.horizontal, 32)
-        // Room for the page dots.
-        .padding(.bottom, 44)
+        .foregroundStyle(.white)
+        // Wrap onto as many lines as needed rather than truncating.
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(maxWidth: 560, alignment: .leading)
+        .padding(.horizontal, 28)
+        .padding(.top, 32)
+        .padding(.bottom, 20)
         .frame(maxWidth: .infinity)
+        .background(Self.panel, in: UnevenRoundedRectangle(topLeadingRadius: 40, topTrailingRadius: 40,
+                                                           style: .continuous))
+        .background(alignment: .top) { Self.midnight.frame(height: 40) }
     }
 
-    private func artwork(for page: OnboardingPage, pageHeight: CGFloat) -> some View {
-        // Smaller at accessibility text sizes and on short screens, to leave room for the words.
-        let scale: CGFloat = dynamicTypeSize.isAccessibilitySize ? 0.6 : pageHeight < 560 ? 0.7 : 1
-        return ZStack {
-            // Radio waves around the artwork.
-            ForEach(1..<4) { ring in
-                Circle()
-                    .stroke(Color.onAir.opacity(0.35 / Double(ring)), lineWidth: 2)
-                    .frame(width: 120 + CGFloat(ring) * 44, height: 120 + CGFloat(ring) * 44)
+    /// Bold radio waves around the page's symbol, in the app icon's colors.
+    private func artwork(for page: OnboardingPage) -> some View {
+        Self.midnight
+            .overlay {
+                ZStack {
+                    ForEach(Array(Self.waveColors.enumerated()), id: \.offset) { index, color in
+                        Circle()
+                            .stroke(color, lineWidth: 26)
+                            .frame(width: 236 + CGFloat(index) * 104, height: 236 + CGFloat(index) * 104)
+                    }
+                    Image(systemName: page.symbol)
+                        .font(.system(size: 92, weight: .semibold))
+                        .foregroundStyle(.white, Color.onAir)
+                        .symbolEffect(.bounce, value: !reduceMotion && selection == page.id)
+                }
+                .scaleEffect(dynamicTypeSize.isAccessibilitySize ? 0.7 : 1)
             }
-            if let symbol = page.symbol {
-                Circle()
-                    .fill(Color.onAir.opacity(0.18))
-                    .frame(width: 120, height: 120)
-                Image(systemName: symbol)
-                    .font(.system(size: 52, weight: .semibold))
-                    .foregroundStyle(Color.onAir)
-                    .symbolEffect(.bounce, value: !reduceMotion && selection == page.id)
-            } else {
-                Image("SplashIcon")
-                    .clipShape(RoundedRectangle(cornerRadius: 27, style: .continuous))
-                    .shadow(color: Color.onAir.opacity(0.4), radius: 24)
-            }
-        }
-        .frame(width: 252, height: 252)
-        .scaleEffect(scale)
-        .frame(width: 252 * scale, height: 252 * scale)
-        .accessibilityHidden(true)
+            .clipped()
+            .accessibilityHidden(true)
+    }
+
+    private static let waveColors: [Color] = [0xFFA733, 0xFF7F1F, 0xF2542D, 0x8E2B45, 0x3A1C55].map {
+        Color(uiColor: UIColor(hex: $0))
     }
 
     // MARK: - Buttons
 
     private var footer: some View {
-        VStack(spacing: 12) {
+        VStack(spacing: 14) {
             if isLastPage {
                 alertsControl
             }
-            Button {
-                if isLastPage {
-                    onboarding.finish()
-                } else {
-                    selection += 1
+            HStack(spacing: 16) {
+                if !isLastPage {
+                    pageDots
+                    Spacer(minLength: 0)
                 }
-            } label: {
-                Text(isLastPage ? "Start Listening" : "Continue")
-                    .font(.headline)
-                    .frame(maxWidth: .infinity, minHeight: 50)
+                Button {
+                    if isLastPage {
+                        onboarding.finish()
+                    } else {
+                        selection += 1
+                    }
+                } label: {
+                    Text(isLastPage ? "Start Listening" : "Continue")
+                }
+                .buttonStyle(OnAirButtonStyle(fillsWidth: isLastPage))
             }
-            .buttonStyle(.borderedProminent)
-            .buttonBorderShape(.capsule)
         }
-        .padding(.horizontal, 24)
+        .frame(maxWidth: 560)
+        .padding(.horizontal, 28)
         .padding(.top, 8)
-        .padding(.bottom, 12)
+        .padding(.bottom, 16)
+        .frame(maxWidth: .infinity)
+    }
+
+    private var pageDots: some View {
+        HStack(spacing: 7) {
+            ForEach(pages) { page in
+                Capsule()
+                    .fill(page.id == selection ? Color.onAir : .white.opacity(0.4))
+                    .frame(width: page.id == selection ? 26 : 8, height: 8)
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Page \(selection + 1) of \(pages.count)")
     }
 
     @ViewBuilder private var alertsControl: some View {
@@ -187,11 +217,8 @@ struct OnboardingView: View {
                 Task { await turnOnAlerts() }
             } label: {
                 Label("Turn On Alerts", systemImage: "bell.badge")
-                    .font(.headline)
-                    .frame(maxWidth: .infinity, minHeight: 50)
             }
-            .buttonStyle(.bordered)
-            .buttonBorderShape(.capsule)
+            .buttonStyle(.onAirSecondary)
             .disabled(alerts == .asking)
         }
     }
@@ -199,13 +226,6 @@ struct OnboardingView: View {
     private func turnOnAlerts() async {
         alerts = .asking
         alerts = await onboarding.turnOnAlerts() ? .on : .declined
-    }
-
-    private var background: some View {
-        // The midnight navy of the app icon.
-        LinearGradient(colors: [Color(red: 0.04, green: 0.07, blue: 0.15), Color(red: 0.08, green: 0.14, blue: 0.28)],
-                       startPoint: .top, endPoint: .bottom)
-            .ignoresSafeArea()
     }
 }
 

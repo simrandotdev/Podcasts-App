@@ -11,7 +11,7 @@ struct FreshOnAirRow: View {
 
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            LazyHStack(alignment: .top, spacing: 12) {
+            LazyHStack(alignment: .top, spacing: 16) {
                 ForEach(newEpisodes.freshEpisodes) { fresh in
                     FreshEpisodeCard(fresh: fresh)
                         .episodeRowActions(play: { play(fresh.episode) }, showDetails: { detailsEpisode = fresh.episode })
@@ -35,33 +35,26 @@ struct FreshOnAirRow: View {
 
 private struct FreshEpisodeCard: View {
     @Environment(DownloadsViewModel.self) private var downloads
-    @ScaledMetric(relativeTo: .caption) private var width: CGFloat = 150
+    @ScaledMetric(relativeTo: .caption) private var width: CGFloat = 230
     let fresh: NewEpisodesViewModel.Item
 
     private var episode: EpisodeViewModel { fresh.episode }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            PodcastArtwork(urlString: episode.imageUrl ?? fresh.podcastImage)
-                .aspectRatio(1, contentMode: .fit)
-                .background(Color.gray.opacity(0.3))
-                .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                .overlay(alignment: .topLeading) { NewBadge().padding(6) }
-                .overlay(alignment: .bottomTrailing) { DownloadButton(episode: episode, onArtwork: true) }
-            Text(fresh.podcastTitle.uppercased())
-                .font(.caption2.weight(.heavy).monospaced())
-                .foregroundStyle(Color.onAir)
-                .lineLimit(1)
+        VStack(alignment: .leading, spacing: 4) {
+            ArtworkTile(urlString: episode.imageUrl ?? fresh.podcastImage, cornerRadius: 26)
+                .overlay(alignment: .bottomTrailing) { DownloadButton(episode: episode, onArtwork: true).padding(6) }
+                .padding(.bottom, 8)
             Text(episode.title)
-                .font(.caption.weight(.semibold))
+                .font(.callout.weight(.semibold))
                 .lineLimit(2)
-                .multilineTextAlignment(.leading)
-                .fixedSize(horizontal: false, vertical: true)
-            Text(publishedAt, format: .relative(presentation: .named))
-                .font(.caption2)
-                .foregroundStyle(.secondary)
+            Text("\(fresh.podcastTitle) · \(publishedAt.formatted(.relative(presentation: .named)))")
+                .font(.footnote)
+                .foregroundStyle(Color.inkSecondary)
+                .lineLimit(1)
         }
-        .frame(width: width)
+        .multilineTextAlignment(.leading)
+        .frame(width: min(width, 300))
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("New from \(fresh.podcastTitle): \(episode.title)")

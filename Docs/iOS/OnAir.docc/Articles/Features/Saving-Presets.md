@@ -4,18 +4,20 @@ Keep favorite podcasts as numbered presets, like the preset buttons on a radio.
 
 ## Overview
 
-The Favorites tab is `FavoritesScreen`, backed by `FavoritesViewModel`. It shows the user's favorite podcasts as station tiles labeled P1, P2, and so on, in the order the user saved them. Presets are also the podcasts that On Air watches for new episodes.
+The Favorites tab is `FavoritesScreen`, backed by `FavoritesViewModel`. It shows the user's favorite podcasts as station tiles numbered 1, 2, and so on, in the order the user saved them. Presets are also the podcasts that On Air watches for new episodes.
 
 @Row {
     @Column(size: 2) {
         Each tile carries the same badges as on the Home tab: ON AIR while one of the podcast's episodes is playing, and NEW with a count of new episodes. Tapping a tile opens the podcast's page.
+
+        A `PresetDial` above the tiles works like a car radio's presets. Its needle points to the preset that's playing, and choosing a number scrolls to that preset.
 
         Before the user saves anything, the tab shows a "No presets yet" message that explains how to add one. The view model's `hasLoaded` flag keeps that message from flashing while the first load runs.
 
         Pulling to refresh reloads the favorites and checks every preset for new episodes.
     }
     @Column {
-        ![The Favorites tab, showing six presets numbered P1 to P6.](screen-favorites)
+        ![The Favorites tab, with a tuning dial above numbered presets.](screen-favorites)
     }
 }
 

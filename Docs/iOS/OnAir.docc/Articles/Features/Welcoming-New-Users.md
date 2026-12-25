@@ -19,7 +19,7 @@ The first time the app launches after it's installed, a welcome tour follows the
         Continue moves to the next page, and the user can also swipe between pages. Skip, on every page but the last, closes the tour, as does Start Listening on the last page.
     }
     @Column {
-        ![The first page of the welcome tour: the On Air icon inside radio-wave rings, the title Welcome to On Air, a short description, page dots, and a Continue button.](screen-onboarding)
+        ![The first page of the welcome tour: a microphone inside radio-wave rings, the title Welcome to On Air, a short description, page dots, and a Continue button.](screen-onboarding)
     }
 }
 
@@ -38,7 +38,7 @@ The Turn On Alerts button calls `OnboardingViewModel.turnOnAlerts()`, which asks
 
 ### Design the Pages
 
-The tour always uses the dark appearance, with the midnight navy and orange of the app icon. Each page shows its artwork inside radio-wave rings: the app icon on the first page, and an SF Symbol in the app's orange on the others. The symbol bounces when its page appears, unless Reduce Motion is on.
+The tour always uses the dark appearance, with the midnight navy and orange of the app icon. Each page shows an SF Symbol inside radio-wave rings that fill the top of the screen, with its words on a panel below. The symbol bounces when its page appears, unless Reduce Motion is on.
 
 The pages adapt to their space:
 

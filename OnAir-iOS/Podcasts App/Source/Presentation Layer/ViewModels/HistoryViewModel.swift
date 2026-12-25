@@ -7,6 +7,13 @@ import Resolver
 @MainActor
 @Observable
 final class HistoryViewModel {
+    /// Episodes last played in the same period, such as Today.
+    struct Section: Identifiable {
+        let title: String
+        let episodes: [EpisodeViewModel]
+        var id: String { title }
+    }
+
     private(set) var episodes: [EpisodeViewModel] = []
     private(set) var errorMessage: String?
 
@@ -34,6 +41,27 @@ final class HistoryViewModel {
 
     /// The Home screen's Recently Played shelf.
     var recentEpisodes: [EpisodeViewModel] { Array(episodes.prefix(10)) }
+
+    /// Splits episodes, already newest first, into Today, Yesterday, This Week (the last seven days) and Earlier.
+    /// Empty periods are left out.
+    static func sections(_ episodes: [EpisodeViewModel], now: Date = Date(),
+                         calendar: Calendar = .current) -> [Section] {
+        let today = calendar.startOfDay(for: now)
+        func title(for episode: EpisodeViewModel) -> String {
+            guard let playedAt = episode.lastPlayedAt else { return "Earlier" }
+            let day = calendar.startOfDay(for: playedAt)
+            switch calendar.dateComponents([.day], from: day, to: today).day ?? .max {
+            case ...0: return "Today"
+            case 1: return "Yesterday"
+            case 2..<7: return "This Week"
+            default: return "Earlier"
+            }
+        }
+        let grouped = Dictionary(grouping: episodes, by: title(for:))
+        return ["Today", "Yesterday", "This Week", "Earlier"].compactMap { title in
+            grouped[title].map { Section(title: title, episodes: $0) }
+        }
+    }
 
     func fetchHistory() async {
         errorMessage = nil

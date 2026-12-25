@@ -1,213 +1,193 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="color-scheme" content="light dark">
-    <meta name="description" content="On Air turns your favorite shows into radio stations. Discover, tune in, save presets and pick up right where you left off — on iPhone and iPad.">
-    <title>On Air - Your Podcasts, Like Radio</title>
-    <link rel="icon" type="image/png" href="images/app-icon.png">
-    <link rel="apple-touch-icon" href="images/app-icon.png">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>On Air: podcasts, tuned in like radio</title>
+  <meta name="description" content="A podcast app for iPhone and iPad that works like a good radio. Find a show, save it to a preset, and pick up every episode where you stopped. No account and no ads.">
+  <meta property="og:title" content="On Air: podcasts, tuned in like radio">
+  <meta property="og:description" content="A podcast app for iPhone and iPad that works like a good radio. Find a show, save it to a preset, and pick up every episode where you stopped. No account and no ads.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#151a45" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#151a45" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="images/app-icon.png">
+  <link rel="apple-touch-icon" href="images/app-icon.png">
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="site.js" defer></script>
 </head>
-<body>
-
-<nav>
-    <div class="nav-inner">
-        <a href="index.html" class="logo">
-            <div class="logo-icon"><img src="images/app-icon.png" alt=""></div>
-            On Air
-        </a>
-        <div class="nav-center">
-            <a href="#features">Features</a>
-            <a href="privacy.html">Privacy</a>
-            <a href="eula.html">EULA</a>
-            <a href="copyright.html">Copyright</a>
-        </div>
-        <span class="nav-btn">
-            <svg viewBox="0 0 24 24"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 21.99 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 21.99C7.79 22.03 6.8 20.68 5.96 19.47C4.25 16.99 2.97 12.5 4.7 9.56C5.55 8.1 7.13 7.17 8.82 7.15C10.09 7.13 11.29 8.02 12.07 8.02C12.85 8.02 14.29 6.96 15.82 7.11C16.46 7.14 18.25 7.37 19.4 9.02C19.3 9.08 17.13 10.35 17.16 12.96C17.19 16.08 19.89 17.13 19.92 17.14C19.89 17.21 19.46 18.67 18.71 19.5ZM13.05 5.17C13.71 4.38 14.16 3.29 14.04 2.18C13.08 2.22 11.92 2.82 11.24 3.6C10.63 4.3 10.09 5.42 10.23 6.48C11.3 6.56 12.39 5.96 13.05 5.17Z"/></svg>
-            Coming Soon
-        </span>
+<body class="home">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap">
+      <a class="lockup wide" href="index.html"><img src="images/app-icon.png" width="180" height="180" alt="">On Air</a>
+      <nav aria-label="Main">
+        <a href="index.html#tour">Tour</a>
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+      </nav>
     </div>
-</nav>
+  </header>
 
-<div class="page-wrap">
-
-    <!-- Hero -->
-    <div class="hero-card display">
-        <div class="hero-text">
-            <img class="hero-icon" src="images/app-icon.png" alt="On Air app icon">
-            <div class="station-line">
-                <span class="on-air pulse">ON AIR</span>
-                <span class="meter-lg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-                <span class="badge">iPhone &amp; iPad</span>
-            </div>
-            <span class="eyebrow">Podcasts · Tuned like radio</span>
-            <h1>On<br>Air</h1>
-            <p>Your favorite shows, tuned in like radio stations. Discover what's popular, save presets, and pick up every episode right where you left off.</p>
-            <span class="app-store-btn soon">
-                <svg viewBox="0 0 24 24"><path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 21.99 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 21.99C7.79 22.03 6.8 20.68 5.96 19.47C4.25 16.99 2.97 12.5 4.7 9.56C5.55 8.1 7.13 7.17 8.82 7.15C10.09 7.13 11.29 8.02 12.07 8.02C12.85 8.02 14.29 6.96 15.82 7.11C16.46 7.14 18.25 7.37 19.4 9.02C19.3 9.08 17.13 10.35 17.16 12.96C17.19 16.08 19.89 17.13 19.92 17.14C19.89 17.21 19.46 18.67 18.71 19.5ZM13.05 5.17C13.71 4.38 14.16 3.29 14.04 2.18C13.08 2.22 11.92 2.82 11.24 3.6C10.63 4.3 10.09 5.42 10.23 6.48C11.3 6.56 12.39 5.96 13.05 5.17Z"/></svg>
-                Coming Soon to the App Store
-            </span>
+  <main id="main">
+    <section class="hero">
+      <div class="wrap top">
+        <div class="hero-copy">
+          <h1>Your podcasts, on the dial</h1>
+          <p class="lede">On Air is a podcast app for iPhone and iPad that works like a good radio. Find a show, save it to a numbered preset, and pick up every episode where you stopped.</p>
+          <span class="store">Coming soon to the App Store</span>
         </div>
         <div class="hero-phone">
-            <div class="phone-frame hero-size">
-                <div class="screen" role="img" aria-label="On Air home screen with Recently Played cards and a grid of station tiles">
-                    <div class="s-title">On Air 📻</div>
-                    <div class="s-search">Search</div>
-                    <div class="s-head">Recently Played</div>
-                    <div class="recent-row">
-                        <div class="card"><div class="art a2"></div><div class="bar"><i style="width:62%"></i></div><span>The Morning Brief</span></div>
-                        <div class="card"><div class="art a3"></div><div class="bar"><i style="width:30%"></i></div><span>Deep Dive #48</span></div>
-                        <div class="card"><div class="art a5"></div><div class="bar"><i style="width:100%"></i></div><span>Late Night Talk</span></div>
-                    </div>
-                    <div class="s-head">Stations</div>
-                    <div class="station-grid">
-                        <div class="art tile a1 live"><span class="on-air">ON AIR</span><div class="band">Sound Waves<span>Studio One</span></div></div>
-                        <div class="art tile a2"><div class="band">Morning Brief<span>Daily News</span></div></div>
-                        <div class="art tile a4"><div class="band">Code Talk<span>Dev Weekly</span></div></div>
-                        <div class="art tile a6"><div class="band">Outer Orbit<span>Space Lab</span></div></div>
-                    </div>
-                </div>
+          <div class="waves" aria-hidden="true"><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i></div>
+          <div class="phone"><img class="now" src="images/screens/player-night.webp" width="660" height="1435" alt="The On Air player with large cover art, a tuning dial for the playback position and playback controls" fetchpriority="high"><canvas width="110" height="240" aria-hidden="true"></canvas></div>
+        </div>
+      </div>
+      <div class="radio">
+        <div class="wrap">
+          <p class="readout"><b>Night Signal</b><span>The Numbers Station</span><span class="hint">Drag the dial to change shows</span></p>
+          <div class="dial">
+            <div class="ticks" aria-hidden="true"></div>
+            <div class="needle" aria-hidden="true"></div>
+            <label class="sr" for="tuner">Tune to a show</label>
+            <input id="tuner" type="range" min="0" max="800" value="50">
+          </div>
+          <div class="presets"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tour wrap" id="tour">
+      <h2 class="title"><span>Find it,</span> <span>save it,</span> <span>finish it</span></h2>
+      <p class="lede">These are screens from the app. The shows in them are made up.</p>
+      <div class="tour-grid">
+        <div class="steps">
+          <article class="step" id="home">
+            <div>
+              <h3>See what’s on</h3>
+              <p>Podcasts that are trending now fill the Home tab, and new episodes of your favorites wait at the top. Know what you’re after? Search by name.</p>
             </div>
-        </div>
-        <div class="dial" aria-hidden="true">
-            <div class="ticks-lg"></div>
-            <span class="needle"></span>
-            <div class="freq"><span>88</span><span>92</span><span>96</span><span>100</span><span>104</span><span>108 MHz</span></div>
-        </div>
-    </div>
-
-    <!-- Row 1: Stations text, Player mockup, Player text -->
-    <div class="bento-grid" id="features">
-        <div class="bento-card" style="justify-content:center;">
-            <span class="eyebrow">01 · Stations</span>
-            <h3>Every Show Is a Station</h3>
-            <p>Browse the most popular podcasts as a grid of station tiles, or search millions of shows from the Apple Podcasts directory as you type. The show that's playing lights up <strong>ON AIR</strong>.</p>
-        </div>
-        <div class="bento-card" style="align-items:center; justify-content:center;">
-            <div class="phone-frame small-size">
-                <div class="screen player" role="img" aria-label="Full-screen player with an ON AIR badge, station display, level meter, tuner scale and time readout">
-                    <div style="text-align:center"><span class="on-air">ON AIR</span></div>
-                    <div class="art a1 big"></div>
-                    <div class="lcd">
-                        <div class="meta"><span class="s-caps">Studio One</span><b>Sound Waves: The Hidden Music of Cities</b></div>
-                        <div class="meter"><i style="height:60%"></i><i style="height:100%"></i><i style="height:40%"></i><i style="height:75%"></i></div>
-                    </div>
-                    <div class="bar"><i style="width:38%"></i></div>
-                    <div class="ticks"></div>
-                    <div class="readout">
-                        <div><small>ELAPSED</small>00:24:41</div>
-                        <div><small>RUNNING TIME</small>01:05:00</div>
-                        <div><small>REMAINING</small>-00:40:19</div>
-                    </div>
-                    <div class="controls"><span>⏮</span><span>↺</span><span class="play">❚❚</span><span>↻</span><span>⏭</span></div>
-                </div>
+            <div class="phone"><picture><source srcset="images/screens/home-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/screens/home-light.webp" width="660" height="1435" alt="The Home tab with new episodes, recently played episodes and trending podcasts" loading="lazy"></picture></div>
+          </article>
+          <article class="step" id="podcast">
+            <div>
+              <h3>Tune in to a show</h3>
+              <p>Every podcast has its own page, with a dated schedule of episodes. Tap Tune In for the latest one, or hold any episode to read its show notes.</p>
             </div>
-        </div>
-        <div class="bento-card" style="justify-content:center;">
-            <span class="eyebrow">02 · The Player</span>
-            <h3>A Player That Feels Like Radio</h3>
-            <p>A station display with a live level meter, a tuner-style scrubber, and an at-a-glance readout of elapsed, running and remaining time. Skip 15 seconds either way, and see what's up next.</p>
-        </div>
-    </div>
-
-    <!-- Row 2: Presets text + mockup, Broadcast log mockup -->
-    <div class="bento-grid" style="grid-template-columns: 2fr 1fr;">
-        <div class="bento-card row-card">
-            <div class="card-text">
-                <span class="eyebrow">03 · Presets</span>
-            <h3>Presets for Your Favorites</h3>
-                <p>Save any show as a preset with one tap. Your presets are numbered P1, P2, P3… just like the buttons on a car radio, so the shows you love are always one tap away.</p>
+            <div class="phone"><picture><source srcset="images/screens/podcast-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/screens/podcast-light.webp" width="660" height="1435" alt="A podcast’s page with large artwork, a Tune In button and a schedule of episodes" loading="lazy"></picture></div>
+          </article>
+          <article class="step" id="favorites">
+            <div>
+              <h3>Give it a number</h3>
+              <p>Save a podcast and it becomes a preset, like the buttons on a car radio. You’ll see which one is on air and which have something new.</p>
             </div>
-            <div class="card-visual">
-                <div class="phone-frame small-size">
-                    <div class="screen" role="img" aria-label="Favorites shown as numbered preset tiles">
-                        <div class="s-title">Favorites ❤️</div>
-                        <div class="s-head">Presets</div>
-                        <div class="station-grid">
-                            <div class="art tile a3"><span class="preset">P1</span><div class="band">Deep Dive<span>Long Reads</span></div></div>
-                            <div class="art tile a1 live"><span class="preset">P2</span><span class="on-air">ON AIR</span><div class="band">Sound Waves<span>Studio One</span></div></div>
-                            <div class="art tile a5"><span class="preset">P3</span><div class="band">Late Night<span>Talk Club</span></div></div>
-                            <div class="art tile a6"><span class="preset">P4</span><div class="band">Outer Orbit<span>Space Lab</span></div></div>
-                            <div class="art tile a2"><span class="preset">P5</span><div class="band">Morning Brief<span>Daily News</span></div></div>
-                            <div class="art tile a4"><span class="preset">P6</span><div class="band">Code Talk<span>Dev Weekly</span></div></div>
-                        </div>
-                    </div>
-                </div>
+            <div class="phone"><picture><source srcset="images/screens/favorites-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/screens/favorites-light.webp" width="660" height="1435" alt="The Favorites tab with a tuning dial above numbered presets" loading="lazy"></picture></div>
+          </article>
+          <article class="step" id="history">
+            <div>
+              <h3>Pick up where you stopped</h3>
+              <p>On Air keeps your place in every episode you start. The last one you left unfinished is at the top, ready to resume.</p>
             </div>
-        </div>
-        <div class="bento-card" style="align-items:center; justify-content:center;">
-            <div class="phone-frame small-size">
-                <div class="screen" role="img" aria-label="Recently Played broadcast log with progress bars">
-                    <div class="s-title">Recently Played 🎙</div>
-                    <div class="s-head">Broadcast Log</div>
-                    <div class="log-row live"><div class="art a1"></div><div class="meta"><span class="s-caps">Studio One</span> <span class="on-air" style="transform:scale(.7);transform-origin:left">ON AIR</span><b>Sound Waves</b><div class="bar"><i style="width:38%"></i></div><span class="s-muted">38% played</span></div></div>
-                    <div class="log-row"><div class="art a2"></div><div class="meta"><span class="s-caps">Daily News</span><b>The Morning Brief</b><div class="bar"><i style="width:62%"></i></div><span class="s-muted">62% played</span></div></div>
-                    <div class="log-row"><div class="art a5"></div><div class="meta"><span class="s-caps">Talk Club</span><b>Late Night Talk</b><div class="bar"><i style="width:100%"></i></div><span class="s-muted">Finished</span></div></div>
-                    <div class="log-row"><div class="art a3"></div><div class="meta"><span class="s-caps">Long Reads</span><b>Deep Dive #48</b><div class="bar"><i style="width:30%"></i></div><span class="s-muted">30% played</span></div></div>
-                </div>
+            <div class="phone"><picture><source srcset="images/screens/history-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/screens/history-light.webp" width="660" height="1435" alt="The Recently Played tab with a Resume card above today’s and yesterday’s episodes" loading="lazy"></picture></div>
+          </article>
+          <article class="step" id="downloads">
+            <div>
+              <h3>Take it with you</h3>
+              <p>Download episodes for the flight or the subway, see how much space they use, and keep downloads to Wi-Fi if you like.</p>
             </div>
+            <div class="phone"><picture><source srcset="images/screens/downloads-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/screens/downloads-light.webp" width="660" height="1435" alt="The Downloads tab showing 486 MB used by five episodes" loading="lazy"></picture></div>
+          </article>
         </div>
+        <div class="stage">
+          <div class="phone" aria-hidden="true">
+            <picture data-screen="home" class="now"><source srcset="images/screens/home-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/screens/home-light.webp" width="660" height="1435" alt="" loading="lazy"></picture>
+            <picture data-screen="podcast"><source srcset="images/screens/podcast-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/screens/podcast-light.webp" width="660" height="1435" alt="" loading="lazy"></picture>
+            <picture data-screen="favorites"><source srcset="images/screens/favorites-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/screens/favorites-light.webp" width="660" height="1435" alt="" loading="lazy"></picture>
+            <picture data-screen="history"><source srcset="images/screens/history-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/screens/history-light.webp" width="660" height="1435" alt="" loading="lazy"></picture>
+            <picture data-screen="downloads"><source srcset="images/screens/downloads-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/screens/downloads-light.webp" width="660" height="1435" alt="" loading="lazy"></picture>
+          </div>
+          <div class="keys"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="year wrap">
+      <div class="head">
+        <div>
+          <h2 class="title">See the year you’ve heard</h2>
+          <p class="lede">On Air counts the minutes you really listen, so an hour at 2× is half an hour here. The log stays on your device, for you alone.</p>
+        </div>
+        <div>
+          <p class="total wide">4,812</p>
+          <p>minutes in this sample year</p>
+        </div>
+      </div>
+      <div class="heat" role="img" aria-label="A sample year of listening, with one square for each day, colored by how long the listener played podcasts"></div>
+      <p class="under"><output>Pick a day to see its minutes</output><span>The stronger the color, the longer the day</span></p>
+    </section>
+
+    <section class="quiet">
+      <div class="wrap">
+        <div>
+          <h2 class="title">You’re off the record</h2>
+          <p class="lede">Your presets, history and downloads are kept on your device. When you search, your words go to our server to find matching shows, without your name or an account.</p>
+          <p class="lede"><a href="privacy.html">Read the privacy policy</a></p>
+        </div>
+        <div class="signs">
+          <button type="button" data-answer="There’s no sign-up. Open the app and press play.">Account</button>
+          <button type="button" data-answer="On Air shows no ads. Podcasts may still include their own.">Ads</button>
+          <button type="button" data-answer="We don’t put analytics in the app, so we can’t see what you play.">Analytics</button>
+          <button type="button" data-answer="We don’t follow you across other apps or websites.">Tracking</button>
+          <p aria-live="polite">Try switching one on.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pad wrap">
+      <div class="tablet"><picture><source srcset="images/screens/ipad-home-dark.webp" media="(prefers-color-scheme: dark)"><img src="images/screens/ipad-home-light.webp" width="1100" height="1675" alt="On Air on iPad, with a sidebar beside the Home screen and the mini player at the bottom" loading="lazy"></picture></div>
+      <div>
+        <h2 class="title">Room to spread out on iPad</h2>
+        <p class="lede">A sidebar keeps every section in reach, and the player slides over one side, so the page you were on stays in view. On either device, On Air follows your light or dark setting and the text size you choose.</p>
+      </div>
+    </section>
+
+    <dl class="extras wrap">
+      <div><dt>New episode alerts</dt><dd>On Air checks your presets for you. Turn on alerts to hear about something new, or leave them off.</dd></div>
+      <div><dt>Your speed</dt><dd>Play at 1×, 1.25×, 1.5× or 2×. Voices keep their natural pitch, and the app remembers your choice.</dd></div>
+      <div><dt>Lock Screen controls</dt><dd>Pause, skip 15 seconds or change episodes from the Lock Screen, Control Center or your headphones.</dd></div>
+      <div><dt>A player that stays put</dt><dd>Keep browsing while you listen. The mini player follows you to every tab.</dd></div>
+      <div><dt>Made for VoiceOver</dt><dd>Controls are labeled, and long-press shortcuts have VoiceOver actions too. Animations calm down with Reduce Motion.</dd></div>
+      <div><dt>Straight from the source</dt><dd>Episodes come from each show’s own feed, so they’re there as soon as the podcaster publishes.</dd></div>
+    </dl>
+
+    <section class="finale">
+      <svg class="rings" viewBox="0 0 400 400" aria-hidden="true">
+        <circle style="--n:4" cx="200" cy="200" r="196" fill="#3a1d58"/><circle style="--n:4" cx="200" cy="200" r="180" fill="#0a1140"/>
+        <circle style="--n:3" cx="200" cy="200" r="164" fill="#8f2f49"/><circle style="--n:3" cx="200" cy="200" r="148" fill="#0a1140"/>
+        <circle style="--n:2" cx="200" cy="200" r="132" fill="#f4562f"/><circle style="--n:2" cx="200" cy="200" r="116" fill="#0a1140"/>
+        <circle style="--n:1" cx="200" cy="200" r="100" fill="#ff7f1f"/><circle style="--n:1" cx="200" cy="200" r="84" fill="#0a1140"/>
+        <circle style="--n:0" cx="200" cy="200" r="68" fill="#ffa733"/><circle style="--n:0" cx="200" cy="200" r="54" fill="#0a1140"/>
+        <rect x="188" y="167" width="24" height="42" rx="12" fill="#fff"/><path d="M178 196v2a22 22 0 0 0 44 0v-2M200 221v11M188 233h24" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <div class="words">
+        <h2>Stay tuned</h2>
+        <p>On Air needs an iPhone or iPad with iOS or iPadOS 18 or later.</p>
+        <span class="store">Coming soon to the App Store</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap">
+      <nav aria-label="Legal and support">
+        <a href="support.html">Support</a>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="terms.html">Terms and conditions</a>
+        <a href="eula.html">License agreement</a>
+        <a href="copyright.html">Copyright</a>
+      </nav>
+      <small>© 2026 Byte Sized Software. Made in Canada. Apple, iPhone, iPad and App Store are trademarks of Apple Inc.</small>
     </div>
-
-    <!-- Row 3: Schedule mockup + text -->
-    <div class="bento-grid" style="grid-template-columns: 1fr 2fr;">
-        <div class="bento-card" style="align-items:center; justify-content:center;">
-            <div class="phone-frame small-size">
-                <div class="screen" role="img" aria-label="A podcast's station page with Tune In and Save Preset buttons and a dated episode schedule">
-                    <div class="station-header">
-                        <div class="art a4"></div>
-                        <div><span class="s-caps">Dev Weekly</span><div class="s-title" style="font-size:12px">Code Talk</div><span class="s-muted">212 episodes</span></div>
-                    </div>
-                    <div class="pill-row"><span class="pill solid">▶ Tune In</span><span class="pill">☆ Save Preset</span></div>
-                    <div class="s-head">Schedule</div>
-                    <div class="sched-row live"><div class="date-slot"><div class="m">OCT</div><div class="d">01</div></div><div class="meta"><b>Shipping SwiftUI at Scale</b><span class="s-muted">Patterns that hold up in big apps.</span><div class="bar"><i style="width:45%"></i></div></div></div>
-                    <div class="sched-row"><div class="date-slot"><div class="m">SEP</div><div class="d">24</div></div><div class="meta"><b>The Testing Pyramid, Revisited</b><span class="s-muted">What to test, and what not to.</span></div></div>
-                    <div class="sched-row"><div class="date-slot"><div class="m">SEP</div><div class="d">17</div></div><div class="meta"><b>Concurrency Without Tears</b><span class="s-muted">async/await in practice.</span></div></div>
-                    <div class="mini"><div class="art a4"></div><div class="meta"><span class="s-caps">● On Air · Dev Weekly</span><b style="display:block">Shipping SwiftUI at Scale</b></div><span class="play">❚❚</span></div>
-                </div>
-            </div>
-        </div>
-        <div class="bento-card" style="justify-content:center;">
-            <span class="eyebrow">04 · Schedule &amp; Log</span>
-            <h3>Tune In, Right Where You Left Off</h3>
-            <p>Every show has its own station page with a dated schedule of episodes. Hit <strong>Tune In</strong> for the latest episode, and On Air remembers your place in every episode you start — with progress bars on the broadcast log, the schedule and the Recently Played shelf.</p>
-            <ul class="feature-list">
-                <li>Resume any episode from where you stopped</li>
-                <li>Mini player stays with you while you browse</li>
-                <li>Lock Screen, Control Center and headphone controls</li>
-                <li>Keeps playing in the background and recovers from interruptions</li>
-            </ul>
-        </div>
-    </div>
-
-    <!-- Row 4: 2 equal cards -->
-    <div class="bento-grid" style="grid-template-columns: 1fr 1fr;">
-        <div class="bento-card" style="justify-content:center;">
-            <span class="eyebrow">05 · Everywhere</span>
-            <h3>Built for iPhone &amp; iPad</h3>
-            <p>A tab bar on iPhone and a sidebar on iPad, with a player that fits beautifully on the big screen. Dynamic Type, VoiceOver and Reduce Motion are supported throughout.</p>
-        </div>
-        <div class="bento-card display" style="justify-content:center;">
-            <span class="eyebrow">06 · Off the Record</span>
-            <h3>No Account. No Tracking.</h3>
-            <p>No sign-up, no analytics and no ads. Your presets, listening history and playback positions are stored only on your device.</p>
-        </div>
-    </div>
-
-</div>
-
-<footer>
-    <div class="footer-inner">
-        <span class="footer-copy">&copy; 2026 Byte Sized Software. All rights reserved.</span>
-        <div class="footer-links">
-            <a href="privacy.html">Privacy Policy</a>
-            <a href="eula.html">EULA</a>
-            <a href="copyright.html">Copyright</a>
-        </div>
-    </div>
-</footer>
-
+  </footer>
 </body>
 </html>

@@ -6,15 +6,18 @@ struct PodcastArtwork: View {
     var body: some View {
         AsyncImage(url: URL(string: urlString ?? "")) { phase in
             if let image = phase.image {
-                image.resizable().scaledToFit()
+                image.resizable().scaledToFill()
             } else {
                 ZStack {
-                    Color.secondary.opacity(0.12)
-                    Image(systemName: "mic.fill")
-                        .resizable()
-                        .scaledToFit()
-                        .padding(20)
-                        .foregroundStyle(.secondary)
+                    Color.surfaceRaised
+                    GeometryReader { proxy in
+                        Image(systemName: "mic.fill")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: proxy.size.width * 0.34, height: proxy.size.height * 0.34)
+                            .frame(maxWidth: .infinity, maxHeight: .infinity)
+                            .foregroundStyle(Color.inkSecondary.opacity(0.6))
+                    }
                 }
             }
         }

@@ -11,25 +11,36 @@ struct DownloadsScreen: View {
 
     var body: some View {
         List {
+            if !downloads.library.isEmpty {
+                storageSummary
+                    .listRowBackground(Color.clear)
+                    .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 8, trailing: 0))
+                    .listRowSeparator(.hidden)
+            }
+
             if !downloads.activeDownloads.isEmpty {
                 Section {
                     ForEach(downloads.activeDownloads, id: \.episode.streamUrl) { item in
                         ActiveDownloadRow(episode: item.episode, state: item.state,
                                           isWaitingForWiFi: downloads.isWaitingForWiFi)
                     }
+                    .listRowBackground(Color.surface)
                 } header: {
-                    sectionHeader("Downloading")
+                    SectionHeader("Downloading")
                 }
             }
 
             Section {
                 if downloads.library.isEmpty {
-                    emptyState
+                    EmptyStateView(systemImage: "arrow.down.to.line", title: "No downloads yet",
+                                   message: "Tap the download button on any episode to listen without a connection.")
+                        .listRowBackground(Color.clear)
                 } else {
                     ForEach(downloads.library) { item in
                         DownloadedRow(episode: item.episode, fileSize: item.fileSize,
                                       isOnAir: player.isOnAir(item.episode))
                             .episodeRowActions(play: { play(item.episode) }, showDetails: { detailsEpisode = item.episode })
+                            .listRowBackground(Color.surface)
                     }
                     .onDelete { offsets in
                         let library = downloads.library
@@ -37,7 +48,7 @@ struct DownloadsScreen: View {
                     }
                 }
             } header: {
-                sectionHeader("On Your Device")
+                if !downloads.library.isEmpty { SectionHeader("On Your Device") }
             }
 
             if downloads.unidentifiedCount > 0 {
@@ -48,21 +59,24 @@ struct DownloadsScreen: View {
                         Spacer()
                         Text(Self.formattedSize(downloads.unidentifiedBytes))
                             .monospacedDigit()
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.inkSecondary)
                     }
                     .accessibilityElement(children: .combine)
+                    .listRowBackground(Color.surface)
                     Button("Remove Earlier Downloads", role: .destructive) {
                         downloads.removeUnidentified()
                     }
+                    .listRowBackground(Color.surface)
                 } header: {
-                    sectionHeader("Earlier Downloads")
+                    SectionHeader("Earlier Downloads")
                 } footer: {
                     Text("These were downloaded before episode details were saved. Open each episode's podcast and they'll move to On Your Device automatically.")
                 }
             }
         }
         .listStyle(.insetGrouped)
-        .navigationTitle("Downloads 📥")
+        .canvasBackground()
+        .navigationTitle("Downloads")
         // Loading the listening history identifies downloads saved before episode details were recorded.
         .task { await history.fetchHistory() }
         .toolbar {
@@ -87,27 +101,18 @@ struct DownloadsScreen: View {
         }
     }
 
-    private func sectionHeader(_ title: String) -> some View {
-        Text(title.uppercased())
-            .font(.caption.weight(.heavy).monospaced())
-            .foregroundStyle(Color.onAir)
-    }
-
-    private var emptyState: some View {
-        VStack(spacing: 10) {
-            Image(systemName: "arrow.down.circle")
-                .font(.system(size: 44))
-                .foregroundStyle(Color.onAir)
-                .accessibilityHidden(true)
-            Text("No downloads yet")
-                .font(.headline)
-            Text("Tap the download button on any episode to listen without a connection.")
+    /// How much space downloads use, and each episode's share of it.
+    private var storageSummary: some View {
+        let size = Self.formattedSize(downloads.totalBytes).split(separator: " ", maxSplits: 1).map(String.init)
+        let count = downloads.library.count
+        return VStack(alignment: .leading, spacing: 14) {
+            BigNumber(value: size.first ?? "", unit: size.count > 1 ? size[1] : "")
+            ShareBar(amounts: downloads.library.map { Double($0.fileSize) })
+            Text(count == 1 ? "1 episode" : "\(count) episodes")
                 .font(.subheadline)
-                .foregroundStyle(.secondary)
-                .multilineTextAlignment(.center)
+                .foregroundStyle(Color.inkSecondary)
         }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 24)
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     /// Plays (or resumes) the episode, with the other downloads as the queue.
@@ -126,30 +131,10 @@ private struct DownloadedRow: View {
     let isOnAir: Bool
 
     var body: some View {
-        HStack(spacing: 12) {
-            PodcastArtwork(urlString: episode.imageUrl)
-                .frame(width: 56, height: 56)
-                .background(Color.gray.opacity(0.3))
-                .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-            VStack(alignment: .leading, spacing: 3) {
-                HStack(spacing: 6) {
-                    if !episode.author.isEmpty {
-                        Text(episode.author.uppercased())
-                            .font(.caption2.weight(.heavy).monospaced())
-                            .foregroundStyle(Color.onAir)
-                            .lineLimit(1)
-                    }
-                    Spacer(minLength: 0)
-                    if isOnAir { OnAirBadge() }
-                }
-                Text(episode.title)
-                    .font(.subheadline.weight(.semibold))
-                    .lineLimit(2)
-                Text("\(episode.formattedDateString) · \(DownloadsScreen.formattedSize(fileSize))")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            }
-        }
+        EpisodeRow(title: episode.title,
+                   detail: [episode.author, DownloadsScreen.formattedSize(fileSize)].filter { !$0.isEmpty }
+                       .joined(separator: " · "),
+                   imageUrl: episode.imageUrl, isOnAir: isOnAir) { EmptyView() }
         .contentShape(Rectangle())
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("\(episode.title), \(episode.author)")
@@ -167,24 +152,28 @@ private struct ActiveDownloadRow: View {
     let isWaitingForWiFi: Bool
 
     var body: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: 14) {
+            ArtworkTile(urlString: episode.imageUrl, side: 56)
             VStack(alignment: .leading, spacing: 6) {
                 Text(episode.title)
-                    .font(.subheadline.weight(.semibold))
+                    .font(.callout.weight(.semibold))
                     .lineLimit(2)
                 switch state {
                 case .downloading(let progress):
                     if isWaitingForWiFi && progress == 0 {
                         Label("Waiting for Wi-Fi", systemImage: "wifi.exclamationmark")
                             .font(.caption)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.inkSecondary)
                     } else {
-                        ProgressView(value: progress).tint(Color.onAir)
+                        PlaybackProgressBar(value: progress)
+                        Text("\(Int(progress * 100))%")
+                            .font(.footnote.monospacedDigit())
+                            .foregroundStyle(Color.inkSecondary)
                     }
                 case .failed(let message):
                     Text(message)
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.inkSecondary)
                 case .notDownloaded, .downloaded:
                     EmptyView()
                 }

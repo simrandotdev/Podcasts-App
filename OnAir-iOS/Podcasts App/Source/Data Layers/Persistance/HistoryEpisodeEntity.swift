@@ -47,7 +47,10 @@ final class HistoryEpisodeEntity: NSManagedObject {
     }
 
     var episode: Episode {
-        Episode(title: title, subtitle: subtitle, pubDate: pubDate, description: episodeDescription, author: author,
-                streamUrl: streamUrl, fileUrl: fileUrl, imageUrl: imageUrl, podcastFeedUrl: podcastFeedUrl)
+        var episode = Episode(title: title, subtitle: subtitle, pubDate: pubDate, description: episodeDescription,
+                              author: author, streamUrl: streamUrl, fileUrl: fileUrl, imageUrl: imageUrl,
+                              podcastFeedUrl: podcastFeedUrl)
+        episode.lastPlayedAt = lastPlayedAt
+        return episode
     }
 }

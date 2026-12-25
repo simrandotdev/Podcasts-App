@@ -8,7 +8,7 @@ Tapping a station tile opens `EpisodesScreen`. Each screen creates its own `Podc
 
 ### Read the Station Header
 
-The header shows the artwork, the title, the author in uppercase monospaced type, and the episode count. When one of the podcast's episodes is playing, an ON AIR badge appears and the artwork gets an accent-colored ring.
+On iPhone, the artwork fills the width of the screen and runs up behind the status bar. The podcast's title appears in the navigation bar once the user scrolls past the artwork. In regular width, the artwork is a tile beside the title. Below or beside it are the title, the author, and the episode count, which is the larger of the podcast listing's total and the number of episodes loaded. When one of the podcast's episodes is playing, an ON AIR badge appears.
 
 Two buttons sit below the header. They share a row and stack vertically at large text sizes.
 
@@ -19,8 +19,8 @@ Two buttons sit below the header. They share a row and stack vertically at large
 
 The episodes appear as a schedule, in feed order. Each `ScheduleRow` shows:
 
-- The publication date as a month, day, and year block.
-- The title, an ON AIR badge while it's playing, and a short summary.
+- The day and month it was published, with the year for episodes from earlier years.
+- The title and a short summary. The episode that's playing has an orange date and a level meter.
 - A progress bar with "x% played" or "Finished", once the episode's length is known.
 - A download button. See <doc:Downloading-Episodes>.
 

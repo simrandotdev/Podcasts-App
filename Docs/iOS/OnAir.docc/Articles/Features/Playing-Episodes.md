@@ -37,17 +37,17 @@ When an episode ends, playback pauses and the position stays at the end, so the 
     @Column(size: 2) {
         `PlayerDetailsView` is the expanded player. From top to bottom, it shows:
 
-        - The artwork, with an ON AIR ring while it plays.
-        - A dark "radio display" with the episode title, the show, and a level meter that moves while audio plays.
-        - A scrubber over a tuner-style scale, with the elapsed, total, and remaining time.
+        - An ON AIR badge between the minimize and close buttons.
+        - The artwork, the episode title, and the show, on a background color taken from the artwork.
+        - A `TunerDial`: a radio tuning scale with a needle at the playback position, and the elapsed, total, and remaining time. Dragging it scrubs.
         - Previous, back 15 seconds, play or pause, forward 15 seconds, and next.
-        - Speed buttons for 1×, 1.25×, 1.5×, and 2×.
-        - An Up Next card for the following episode in the queue. Tapping it plays that episode.
+        - A `PillPicker` for the speed: 1×, 1.25×, 1.5×, and 2×.
+        - An Up Next row for the following episode in the queue. Tapping it plays that episode.
 
         Dragging the player down, or tapping the chevron, minimizes it. The close button stops playback and clears the player.
     }
     @Column {
-        ![The expanded player, showing the artwork with an ON AIR badge, the radio display, the scrubber, and the playback controls.](screen-player)
+        ![The expanded player, showing the ON AIR badge, the artwork, the tuner dial, and the playback controls.](screen-player)
     }
 }
 
@@ -55,9 +55,9 @@ The chosen speed is saved under `playbackRate` and applies to later episodes too
 
 ### Use the Mini Player
 
-While an episode is loaded, `MiniPlayerView` sits above the tab bar, or at the bottom of the detail column on iPad. It shows the artwork, an ON AIR line with the show name, a level meter, play or pause, forward 15 seconds, and close. A thin accent-colored line along its top edge shows how far the episode has played. Tapping the mini player or swiping up on it expands the player.
+While an episode is loaded, `MiniPlayerView` sits above the tab bar, or at the bottom of the detail column on iPad. It shows the artwork, the title, the show, a level meter, and play or pause. A long press offers forward 15 seconds and close, which are also VoiceOver actions. Tapping the mini player or swiping up on it expands the player.
 
-![The broadcast log with the mini player above the tab bar, showing an episode on air.](screen-mini-player)
+![The Recently Played tab with the mini player above the tab bar, showing an episode playing.](screen-mini-player)
 
 ### Control Playback from the System
 

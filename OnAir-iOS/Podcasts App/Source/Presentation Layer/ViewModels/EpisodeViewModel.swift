@@ -10,6 +10,8 @@ class EpisodeViewModel {
     var fileUrl: String?
     var imageUrl: String?
     let podcastFeedUrl: String?
+    /// When the user last played it, for episodes from the listening history.
+    let lastPlayedAt: Date?
     
     // TODO: Remove HTML tags.
     var shortDescription: String {
@@ -35,6 +37,7 @@ class EpisodeViewModel {
         self.subtitle = episode.subtitle
         self.fileUrl = episode.fileUrl
         self.podcastFeedUrl = episode.podcastFeedUrl
+        self.lastPlayedAt = episode.lastPlayedAt
     }
 }
 
